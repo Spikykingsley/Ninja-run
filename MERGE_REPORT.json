@@ -1,0 +1,21 @@
+{
+  "base_archive": "pure-perfect-games-merged-stages17-20.zip",
+  "merged_from_previous_master": true,
+  "source_files_before": 153,
+  "files_added_this_pass": [
+    "supabase/migrations/202611270005_security_hardening.sql",
+    "legacy/main-prototype.jsx",
+    "legacy/README.md"
+  ],
+  "identical_duplicate_count_between_uploaded_archive_and_previous_master": 144,
+  "nonidentical_same_path_conflicts": [],
+  "archive_integrity": "passed",
+  "production_build": "not_run_dependency_install_timed_out",
+  "corrections": [
+    "hard-coded admin passcode removed; admin access checks Supabase is_admin RPC",
+    "removed unsafe direct client profile update and score insert policies",
+    "disabled direct client tournament-entry inserts pending validated server route",
+    "moved unused root prototype entrypoint under legacy/"
+  ],
+  "production_status": "not production ready; outstanding API, database, provider, and deployment verification documented in INTEGRATION-STATUS.md"
+}

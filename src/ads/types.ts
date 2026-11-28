@@ -1,0 +1,2 @@
+export type AdRewardConfig={ads_enabled:boolean;adsgram_enabled:boolean;adsgram_block_id:string|null;monetag_enabled:boolean;monetag_placement_id:string|null;other_enabled:boolean;other_provider_name:string|null;other_placement_id:string|null;reward_amount:number;daily_limit:number;must_click:boolean};
+export type AdRewardClaim={provider:"adsgram"|"monetag"|"other";placement_id:string;provider_session_id?:string;clicked_inside?:boolean};

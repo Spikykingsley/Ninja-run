@@ -1,5 +1,7 @@
-# Pure Perfect Games — Remaining Stages Source Pack
+# Pure Perfect Games — Stage 9 bundle
 
-Includes SQL and TypeScript foundations for profile/achievements, daily rewards, missions, progression unlocks, admin settings and security. See `docs/INTEGRATION.md` for limitations and required routes.
+React/Vite prototype with the prior stages plus Stage 9 tournament/referral RPC migration.
 
-Not a deploy-ready ZIP of the full game. The existing repository was not present for integration or build verification.
+Run: `npm install`, copy `.env.example` to `.env`, configure Supabase, then `npm run dev`.
+
+See `README_STAGE9.md` and `PROJECT_SPEC.md`. This remains a prototype; several features and integrations are not production-connected.

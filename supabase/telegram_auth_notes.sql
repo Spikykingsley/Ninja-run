@@ -1,0 +1,9 @@
+-- Telegram Mini App integration notes / config scaffold.
+-- Store BOT_TOKEN only as a server secret (never in browser or SQL table).
+-- The server endpoint must validate initData:
+-- 1. Parse query-string fields and hash.
+-- 2. Build data-check-string from sorted fields excluding hash.
+-- 3. Derive secret key with HMAC-SHA256("WebAppData", bot_token).
+-- 4. Verify supplied hash with constant-time comparison.
+-- 5. Check auth_date freshness and then create/link a profile by Telegram user ID.
+-- Do NOT trust initDataUnsafe, client-provided user IDs, or profile names for auth.

@@ -1,0 +1,2 @@
+import React,{useEffect,useState} from 'react';import {getUnlocks,type Unlock} from './api';
+export default function UnlocksPanel(){const [rows,setRows]=useState<Unlock[]>([]),[error,setError]=useState('');useEffect(()=>{getUnlocks().then(setRows).catch(e=>setError(e.message))},[]);return <section><h2>Unlocks & Ranks</h2>{rows.map(x=><article key={x.id}><b>{x.key}</b><span> · {x.type}</span><p>{x.unlocked?'Unlocked':'Locked'}{!x.unlocked?` — Level ${x.requiredLevel}, ${x.requiredXp} XP required`:''}</p></article>)}{error&&<p role="alert">{error}</p>}</section>}
