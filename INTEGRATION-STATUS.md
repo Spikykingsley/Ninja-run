@@ -13,9 +13,10 @@
 3. Added `supabase/migrations/202611270005_security_hardening.sql` to remove unsafe direct client policies that allowed profile updates and client-submitted score rows; it also disables direct player tournament-entry inserts pending a validated server route.
 
 ## Not verified / still required
-- Production build and typecheck: not run. Dependency installation timed out in this environment; `node_modules` was not installed.
+- Production build and serverless API bundle check: passed in GitHub Actions on `ppg-repair`. Typecheck: not configured/run as a separate command.
 - Supabase migrations: not applied to a live/staging project.
-- Required server routes: many API helpers still point to routes not included in this source pack. See `docs/INTEGRATION.md`, stage READMEs, and `docs/QA.md`.
+- Added authenticated Vercel API routes for profile, achievement/daily reward/mission claims, unlocks, admin settings/missions/player adjustments, and wallet/withdrawal reads and requests. Browser API helpers now attach the current Supabase access token. See `docs/API_DEPLOYMENT.md`.
+- Remaining routes/integrations: verified ad-provider callbacks, Telegram initData validation/webhook, tournament endpoints and any UI paths still using unfinished placeholders. See `docs/INTEGRATION.md` and `docs/QA.md`.
 - Real provider SDKs, verified ad callbacks, payout automation, Telegram bot/webhook deployment, and anti-cheat scoring are not live-verified.
 - Admin data in the active prototype still contains demo placeholders in several screens; server-backed admin panels must replace them before production.
 - A secure admin role must be assigned in `public.admin_roles` before the admin RPC will succeed.
@@ -29,7 +30,7 @@ This is a consolidated, security-improved source package. It is **not certified 
 - Replaced the mock admin player list and fake overview counters with live Supabase profile/game/tournament/support counts and paginated player reads. Balance/score adjustments call the existing audited `admin_adjust_player` RPC.
 - Added `202611270006_unify_player_data.sql` to bridge the duplicate `profiles`/`ppg_wallets` balance, profile/progression stats, and admin-role registries. Apply it only after the migrations named in its header.
 - JSX/JavaScript syntax check passed using the installed TypeScript compiler; service-worker syntax and PWA manifest validation passed.
-- Full Vite production build remains unverified because dependency installation timed out in this environment. Live Supabase migration execution and end-to-end tests are still pending.
+- Full Vite production build has now passed in GitHub Actions on `ppg-repair`. Live Supabase migration execution and end-to-end tests are still pending.
 - Connected Coin Rush, Tap Bird and Puzzle Blast result submission to the authenticated `ppg_start_game` / `ppg_submit_game_score` RPC flow. Results are submitted once per completed run; the database validates the session, elapsed time and configured score limit, then updates XP/progression. The PPG wallet/profile bridge mirrors any server-awarded coins into the balance shown in the app. Coin rewards remain disabled by default until an administrator configures a reward rate.
 
 
@@ -37,8 +38,9 @@ This is a consolidated, security-improved source package. It is **not certified 
 - Replaced the Rewards tab's fake demo claim with the authenticated `ppg_claim_daily_reward` RPC. The UI reads the player's own streak state and enabled daily reward schedule from Supabase; the RPC remains the authority for duplicate-claim prevention and balance/XP awards.
 - Added live mission catalog/progress reads and authenticated `ppg_claim_mission` reward claims. Mission completion/progress continues to come only from server-recorded game results.
 - Replaced the Wallet tab's empty transaction placeholder with the signed-in player's own `ppg_ledger` history and PPG progression stats.
-- The Watch Ads and withdrawals sections deliberately remain disabled/unavailable until verified provider callbacks and atomic payout/approval routes exist; no fake click or payout confirmation is shown.
-- Main JSX transpile syntax check passed after these changes. Production bundling and live database execution remain unverified because package installation timed out and no staging Supabase credentials were supplied.
+- Watch Ads remains disabled/unavailable until provider-side reward callbacks can be verified; no client-side click or close action can fabricate a reward.
+- Secure withdrawal RPCs are present in the SQL source, and authenticated API endpoints now expose requests, wallet transactions, and admin resolution. Actual TON/bank transfers remain manual and live staging tests are still required.
+- Main JSX transpile syntax check passed after these changes. Production bundling has now passed in GitHub Actions. Live database execution remains unverified because no staging Supabase credentials were supplied.
 
 ## Referral integration update (2026-11-27)
 - Replaced the profile's referral demo placeholder with a live referral panel.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pure Perfect Games — Arcade Demo</title>
+<style>
+:root{--bg:#100c1b;--card:#21172f;--gold:#ffd45a;--violet:#a77cff;--text:#f8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#32204c,var(--bg) 60%);color:var(--text);font-family:system-ui,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:600px;margin:auto;padding:16px}.brand{text-align:center;margin:8px 0 16px}.brand h1{margin:0;color:var(--gold);font-size:24px}.brand p{margin:5px;color:#c5b6dc}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tab{background:var(--card);color:white;border:1px solid #46325e;padding:11px 5px;border-radius:13px;font-weight:700}.tab.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 14px #ffd45a33}
+.panel{margin-top:12px;background:#1a1325;border:1px solid #4b3564;border-radius:18px;padding:12px;box-shadow:0 12px 32px #0005}.hud{display:flex;justify-content:space-between;font-weight:800;margin:2px 4px 9px;color:var(--gold)}canvas{display:block;width:100%;height:auto;aspect-ratio:360/540;border-radius:12px;background:#101521;touch-action:none}
+.controls{display:flex;justify-content:center;gap:12px;margin-top:12px}.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,#8657e8,#5e32ad);color:white;font-weight:800;font-size:15px}.btn.gold{background:linear-gradient(135deg,#ffe27a,#e4a927);color:#241800}.hint{text-align:center;color:#c9bbdc;font-size:13px;margin:12px 4px 4px}.overlay{position:fixed;inset:0;background:#08050dcc;display:none;align-items:center;justify-content:center;padding:20px}.modal{max-width:360px;width:100%;background:#241735;border:1px solid #8d65be;border-radius:20px;padding:22px;text-align:center}.modal h2{color:var(--gold);margin-top:0}.modal p{color:#ddd}.footer{text-align:center;font-size:11px;color:#9183a8;margin:12px}
+</style></head>
+<body><main>
+<header class="brand"><h1>🐢 PURE PERFECT GAMES</h1><p>Arcade demo · Play, score & level up</p></header>
+<div class="tabs"><button class="tab active" data-game="coin">🪙 Coin Rush</button><button class="tab" data-game="bird">🐦 Tap Bird</button><button class="tab" data-game="puzzle">🧩 Puzzle Blast</button></div>
+<section class="panel"><div class="hud"><span id="score">SCORE 0</span><span id="best">BEST 0</span><span id="state">READY</span></div><canvas id="game" width="360" height="540"></canvas>
+<div class="controls"><button class="btn" id="left">◀</button><button class="btn gold" id="start">START / RESTART</button><button class="btn" id="right">▶</button></div><div class="hint" id="hint">Swipe or use arrows to steer. Collect coins and avoid obstacles.</div></section>
+<div class="footer">Demo scores are local only. Not connected to rewards, wallet, or server.</div>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="endtitle">Game Over</h2><p id="endmsg"></p><button class="btn gold" id="again">PLAY AGAIN</button></div></div>
+<script>
+const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),scoreEl=document.querySelector('#score'),bestEl=document.querySelector('#best'),stateEl=document.querySelector('#state'),hint=document.querySelector('#hint'),overlay=document.querySelector('#overlay');
+let game='coin',running=false,score=0,best=0,t=0,last=0,raf=0,player={x:180,y:430},coins=[],obstacles=[],bird={x:90,y:240,vy:0},blocks=[],grid=[],pointerDown=null;
+const colors=['#ffce50','#ae8aff','#4dd5ad','#ff7698','#5cb8ff'];
+function setGame(g){game=g;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.game===g));stop();score=0;stateEl.textContent='READY';overlay.style.display='none';reset();draw();hint.textContent=g==='coin'?'Swipe or use arrows to steer. Collect coins and avoid obstacles.':g==='bird'?'Tap the screen to flap. Pass between the pipes.':'Tap matching groups of 2+ blocks to clear them. Start with a full grid.'}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setGame(b.dataset.game));
+function stop(){running=false;cancelAnimationFrame(raf)}
+function reset(){t=0;coins=[];obstacles=[];player={x:180,y:445};bird={x:90,y:250,vy:0};makeGrid();score=0;scoreEl.textContent='SCORE 0';bestEl.textContent='BEST '+getBest();stateEl.textContent='READY'}
+function getBest(){return +(localStorage.getItem('ppg-demo-'+game)||0)}
+function updateBest(){best=Math.max(score,getBest());localStorage.setItem('ppg-demo-'+game,best);bestEl.textContent='BEST '+best}
+function start(){reset();overlay.style.display='none';running=true;stateEl.textContent='PLAY';last=performance.now();raf=requestAnimationFrame(loop)}
+document.querySelector('#start').onclick=start;document.querySelector('#again').onclick=start;
+function end(){stop();stateEl.textContent='DONE';updateBest();document.querySelector('#endtitle').textContent='🏁 Game Finished';document.querySelector('#endmsg').textContent='Score: '+score+' · Best: '+getBest()+' (local demo score)';overlay.style.display='flex'}
+function setScore(s){score=Math.max(0,Math.floor(s));scoreEl.textContent='SCORE '+score}
+function drawBackground(){ctx.fillStyle='#101521';ctx.fillRect(0,0,360,540);if(game==='coin'){let grd=ctx.createLinearGradient(0,0,0,540);grd.addColorStop(0,'#123b46');grd.addColorStop(1,'#0e1825');ctx.fillStyle=grd;ctx.fillRect(0,0,360,540);for(let i=0;i<6;i++){ctx.fillStyle='#245b61';ctx.fillRect(i*66,0,18,540);ctx.fillStyle='#173d47';ctx.fillRect(i*66+20,0,24,540)}ctx.fillStyle='#6a9870';ctx.fillRect(55,0,250,540);ctx.fillStyle='#365b45';ctx.fillRect(75,0,210,540);ctx.strokeStyle='#54785a';ctx.lineWidth=3;for(let y=-20;y<600;y+=80){ctx.beginPath();ctx.moveTo(0,y+t*1.5%80);ctx.lineTo(360,y+t*1.5%80);ctx.stroke()}}
+if(game==='bird'){ctx.fillStyle='#173f6a';ctx.fillRect(0,0,360,540);ctx.fillStyle='#2c6592';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(i*130+25,90,65,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#1e5839';ctx.fillRect(0,480,360,60}}
+function drawCoin(x,y){ctx.fillStyle='#f6ba28';ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff1a2';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#ffe879';ctx.font='bold 12px sans-serif';ctx.fillText('$',x-4,y+4)}
+function drawTurtle(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#35bf86';ctx.beginPath();ctx.ellipse(0,8,20,23,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#267850';ctx.beginPath();ctx.ellipse(0,3,16,19,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b3e7b4';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#9be4b4';ctx.beginPath();ctx.arc(0,-19,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#142a21';ctx.beginPath();ctx.arc(-4,-21,2,0,Math.PI*2);ctx.arc(4,-21,2,0,Math.PI*2);ctx.fill();ctx.restore()}
+function drawBird(){ctx.fillStyle='#ffcf54';ctx.beginPath();ctx.arc(bird.x,bird.y,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(bird.x+5,bird.y-4,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2b2533';ctx.beginPath();ctx.arc(bird.x+7,bird.y-4,2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff8a42';ctx.beginPath();ctx.moveTo(bird.x+12,bird.y);ctx.lineTo(bird.x+25,bird.y+4);ctx.lineTo(bird.x+12,bird.y+8);ctx.fill()}
+function draw(){drawBackground();if(game==='coin'){coins.forEach(c=>drawCoin(c.x,c.y));obstacles.forEach(o=>{ctx.fillStyle='#ae7650';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#d39a66';ctx.fillRect(o.x+4,o.y+4,o.w-8,8)});drawTurtle(player.x,player.y)}else if(game==='bird'){obstacles.forEach(o=>{ctx.fillStyle='#46ba75';ctx.fillRect(o.x,0,o.w,o.top);ctx.fillRect(o.x,o.top+o.gap,o.w,540-o.top-o.gap);ctx.fillStyle='#24945b';ctx.fillRect(o.x-4,o.top-12,o.w+8,12);ctx.fillRect(o.x-4,o.top+o.gap,o.w+8,12)});drawBird()}else{grid.forEach((row,y)=>row.forEach((v,x)=>{if(v!==null){ctx.fillStyle=colors[v];ctx.beginPath();ctx.roundRect(12+x*42,20+y*42,36,36,8);ctx.fill();ctx.fillStyle='#ffffff40';ctx.fillRect(17+x*42,25+y*42,26,4)}}));ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.fillText('Tap a group of matching colors',10,520)}}
+function makeGrid(){grid=Array.from({length:12},()=>Array.from({length:8},()=>Math.floor(Math.random()*colors.length)))}
+function loop(now){if(!running)return;let dt=Math.min(.04,(now-last)/1000);last=now;t+=dt;
+if(game==='coin'){if(Math.random()<.045)coins.push({x:40+Math.random()*280,y:-15});if(Math.random()<.025)obstacles.push({x:25+Math.random()*290,y:-45,w:36+Math.random()*24,h:26});coins.forEach(c=>c.y+=190*dt);obstacles.forEach(o=>o.y+=210*dt);coins=coins.filter(c=>c.y<570);obstacles=obstacles.filter(o=>o.y<570);coins=coins.filter(c=>{if(Math.hypot(c.x-player.x,c.y-player.y)<27){setScore(score+10);return false}return true});if(obstacles.some(o=>player.x>o.x-18&&player.x<o.x+o.w+18&&player.y>o.y-20&&player.y<o.y+o.h+20)){end();return}}
+else if(game==='bird'){bird.vy+=520*dt;bird.y+=bird.vy*dt;if(Math.random()<.012)obstacles.push({x:370,top:70+Math.random()*220,w:54,gap:150,passed:false});obstacles.forEach(o=>o.x-=150*dt);obstacles=obstacles.filter(o=>o.x>-80);for(let o of obstacles){if(bird.x+12>o.x&&bird.x-12<o.x+o.w&&(bird.y-12<o.top||bird.y+12>o.top+o.gap)){end();return}if(!o.passed&&o.x+o.w<bird.x){o.passed=true;setScore(score+1)}}if(bird.y<0||bird.y>500){end();return}}
+draw();raf=requestAnimationFrame(loop)}
+function move(dx){if(game==='coin'&&running)player.x=Math.max(25,Math.min(335,player.x+dx*28))}
+document.querySelector('#left').onclick=()=>game==='bird'?flap():move(-1);document.querySelector('#right').onclick=()=>game==='bird'?flap():move(1);
+function flap(){if(game==='bird'&&running)bird.vy=-220}
+canvas.addEventListener('pointerdown',e=>{if(!running){if(game==='puzzle'){const rect=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)/rect.width*360),y=Math.floor((e.clientY-rect.top)/rect.height*540);clearGroup(x,y);draw()}else start()}else if(game==='bird')flap();else if(game==='coin'){const r=canvas.getBoundingClientRect();player.x=Math.max(20,Math.min(340,(e.clientX-r.left)/r.width*360))}});
+function clearGroup(px,py){let col=Math.floor((px-12)/42),row=Math.floor((py-20)/42);if(row<0||row>=12||col<0||col>=8||grid[row][col]===null)return;let color=grid[row][col],stack=[[row,col]],seen=new Set(),group=[];while(stack.length){let [r,c]=stack.pop(),k=r+','+c;if(seen.has(k)||r<0||c<0||r>=12||c>=8||grid[r][c]!==color)continue;seen.add(k);group.push([r,c]);stack.push([r+1,c],[r-1,c],[r,c+1],[r,c-1])}if(group.length<2)return;group.forEach(([r,c])=>grid[r][c]=null);setScore(score+group.length*5);for(let c=0;c<8;c++){let vals=grid.map(row=>row[c]).filter(v=>v!==null);for(let r=11;r>=0;r--)grid[r][c]=vals.pop()??null}if(grid.every(row=>row.every(v=>v===null))){makeGrid();setScore(score+100)}}
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' '&&game==='bird')flap()});
+setGame('coin');
+</script></body></html>

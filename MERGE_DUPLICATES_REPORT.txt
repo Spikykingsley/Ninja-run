@@ -1,0 +1,27 @@
+Pure Perfect Games — merge report (Stages 17–20)
+
+Merge policy: the all-stages master ZIP was retained as the base. Incoming files with byte-identical content already present were not added again.
+Distinct README files that shared the root filename were preserved under docs/stage-readmes/ rather than overwriting the master README.
+
+Files added:
+- pure-perfect-games-stage18-backend.zip: docs/stage-readmes/stage-18-README.md (788 bytes)
+- pure-perfect-games-stage18-backend.zip: src/backend/adminAdjust.ts (650 bytes)
+- pure-perfect-games-stage18-backend.zip: src/backend/scoreSubmit.ts (914 bytes)
+- pure-perfect-games-stage18-backend.zip: src/backend/contracts.ts (606 bytes)
+- pure-perfect-games-stage18-backend.zip: supabase/migrations/018_backend_core.sql (4911 bytes)
+- pure-perfect-games-stage19-admin.zip: docs/stage-readmes/stage-19-README.md (550 bytes)
+- pure-perfect-games-stage19-admin.zip: src/admin/admin.css (1354 bytes)
+- pure-perfect-games-stage19-admin.zip: src/admin/AdminConsole.tsx (3763 bytes)
+
+Duplicate files skipped:
+- pure-perfect-games-stage17-arcade.zip: index.html — identical content already present
+- pure-perfect-games-stage17-arcade.zip: README.md — identical content already present
+- pure-perfect-games-stage20-tournaments.zip: README.md — identical content already present
+- pure-perfect-games-stage20-tournaments.zip: src/tournaments/TournamentAdmin.tsx — identical content already present
+- pure-perfect-games-stage20-tournaments.zip: src/tournaments/adminTournamentApi.ts — identical content already present
+- pure-perfect-games-stage20-tournaments.zip: src/tournaments/types.ts — identical content already present
+- pure-perfect-games-stage20-tournaments.zip: supabase/migrations/020_tournaments.sql — identical content already present
+
+Renamed to preserve distinct content:
+- pure-perfect-games-stage18-backend.zip: README.md -> docs/stage-readmes/stage-18-README.md
+- pure-perfect-games-stage19-admin.zip: README.md -> docs/stage-readmes/stage-19-README.md
