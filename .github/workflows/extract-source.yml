@@ -1,85 +1,53 @@
-name: Extract project source archive
+name: PPG build and API verification
 
 on:
   push:
     branches:
       - ppg-repair
     paths:
-      - .github/workflows/extract-source.yml
-      - pure-perfect-games-next-update.zip
-      - src/style.css
+      - "api/**"
+      - "src/**"
+      - "supabase/**"
+      - "package.json"
+      - "index.html"
+      - ".github/workflows/extract-source.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: extract-source-ppg-repair
-  cancel-in-progress: false
+  group: ppg-repair-verification
+  cancel-in-progress: true
 
 jobs:
-  extract:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repair branch
         uses: actions/checkout@v4
         with:
           ref: ppg-repair
-          fetch-depth: 0
 
-      - name: Verify and extract source archive
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build browser application
+        run: npm run build
+
+      - name: Bundle-check serverless API routes
         shell: bash
         run: |
           set -euo pipefail
-          archive="pure-perfect-games-next-update.zip"
-          test -s "$archive"
-          mkdir -p /tmp/ppg-unpacked
-          unzip -q "$archive" -d /tmp/ppg-unpacked
-
-          project_root="$(find /tmp/ppg-unpacked -type f -name package.json -printf '%h\n' | head -n 1)"
-          if [ -z "$project_root" ]; then
-            echo "No package.json found in source archive."
+          mapfile -d '' routes < <(find api -type f -name '*.js' -print0)
+          if [ "${#routes[@]}" -eq 0 ]; then
+            echo "No API routes found."
             exit 1
           fi
-
-          rsync -a --exclude='.git' --exclude='node_modules' "$project_root/" ./
-          test -f package.json
-          test -f index.html
-          test -d src
-          test -d supabase
-
-      - name: Repair escaped newline characters in CSS
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          for path in Path(".").rglob("*.css"):
-              if ".git" in path.parts or "node_modules" in path.parts:
-                  continue
-              raw = path.read_text(encoding="utf-8")
-              fixed = raw.replace(r"\n", "\n")
-              fixed = fixed.replace(".auth-note{color:#9f91c2;font-size:11px}.", ".auth-note{color:#9f91c2;font-size:11px}")
-              if fixed != raw:
-                  path.write_text(fixed, encoding="utf-8")
-                  print(f"Fixed escaped newlines: {path}")
-          PY
-
-      - name: Commit extracted source
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -rf node_modules dist
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No extracted source changes to commit."
-          else
-            git commit -m "chore: extract and normalize PPG source"
-            git push origin HEAD:ppg-repair
-          fi
-
-      - name: Install dependencies and build
-        run: |
-          npm install --no-audit --no-fund
-          npm run build
+          npx --yes esbuild@0.25.5 "${routes[@]}" --bundle --platform=node --format=esm --packages=external --outdir=/tmp/ppg-api-build
