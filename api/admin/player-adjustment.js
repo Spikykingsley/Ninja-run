@@ -1,4 +1,4 @@
-import { adminClient, fail, method, objectBody, runRpc, send } from "./_lib/supabase.js";
+import { adminClient, fail, method, objectBody, runRpc, send } from "../_lib/supabase.js";
 export default async function handler(req,res){
  if(!method(req,res,["POST"]))return;
  try{
