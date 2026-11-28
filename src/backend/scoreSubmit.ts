@@ -1,4 +1,5 @@
 import type { ScoreSubmission } from "./contracts";
+import { apiFetch } from "../lib/apiFetch.js";
 
 /**
  * Sends score to trusted server. This endpoint is a required integration:
@@ -8,7 +9,7 @@ import type { ScoreSubmission } from "./contracts";
 export async function submitScore(payload: ScoreSubmission, endpoint = "/api/games/submit-score") {
   if (!Number.isInteger(payload.score) || payload.score < 0) throw new Error("Invalid score");
   if (!Number.isInteger(payload.duration_seconds) || payload.duration_seconds < 0) throw new Error("Invalid session duration");
-  const response = await fetch(endpoint, {
+  const response = await apiFetch(endpoint, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
   });
   const data = await response.json().catch(() => ({}));
