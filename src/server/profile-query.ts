@@ -49,7 +49,7 @@ export async function readProfileBundle(client: any, userId: string) {
       walletCoins: wallet.data?.coins ?? 0,
     },
     achievements: (achievementCatalog.data ?? []).map((a: any) => {
-      const v = map.get(a.id) ?? {};
+      const v: PlayerAchievementProgress = map.get(a.id) ?? { achievement_id: a.id };
       return {
         id: a.id,
         title: a.title,
