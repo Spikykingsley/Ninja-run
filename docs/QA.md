@@ -9,9 +9,12 @@
 - [x] Active Vite entrypoint confirmed: `index.html` loads `src/main.jsx`.
 
 ## Must still be completed before production
-- [ ] Install dependencies and run `npm run build` and TypeScript checks.
+- [x] Install dependencies and run `npm run build` in GitHub Actions.
+- [x] Bundle-check Vercel serverless API route modules with esbuild.
+- [ ] Configure and run a separate TypeScript typecheck.
 - [ ] Apply migrations 202611270001–202611270005 to a staging Supabase project and verify ordering/compatibility.
-- [ ] Implement and secure every API route listed in stage READMEs and `docs/INTEGRATION.md`.
+- [x] Add authenticated API routes for profile, achievement/daily reward/mission claims, unlocks, admin settings/missions/player adjustments, and wallet/withdrawal operations.
+- [ ] Implement verified ad-provider callbacks, Telegram initData validation/webhook, tournament endpoints and remaining placeholder-backed routes.
 - [ ] Replace remaining demo balance, leaderboard, player and admin placeholder data with server-backed data.
 - [ ] Test RLS with at least two player accounts and one admin account.
 - [ ] Verify transactional ledger updates, reward claims, tournament payouts and withdrawal processing.
