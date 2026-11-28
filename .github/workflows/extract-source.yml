@@ -1,0 +1,69 @@
+name: Extract project source archive
+
+on:
+  push:
+    branches:
+      - ppg-repair
+    paths:
+      - .github/workflows/extract-source.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-source-ppg-repair
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repair branch
+        uses: actions/checkout@v4
+        with:
+          ref: ppg-repair
+          fetch-depth: 0
+
+      - name: Verify and extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="pure-perfect-games-next-update.zip"
+          test -f "$archive"
+          mkdir -p /tmp/ppg-unpacked
+          unzip -q "$archive" -d /tmp/ppg-unpacked
+
+          project_root="$(find /tmp/ppg-unpacked -type f -name package.json -printf '%h\n' | head -n 1)"
+          if [ -z "$project_root" ]; then
+            echo "No package.json found in source archive."
+            exit 1
+          fi
+
+          echo "Using project root: $project_root"
+          rsync -a --exclude='.git' --exclude='node_modules' "$project_root/" ./
+
+          test -f package.json
+          test -f index.html
+          test -d src
+          test -d supabase
+
+      - name: Install dependencies and build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Commit extracted project
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf node_modules dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: extract complete PPG source into project structure"
+          git push origin HEAD:ppg-repair
