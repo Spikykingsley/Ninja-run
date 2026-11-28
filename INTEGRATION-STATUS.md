@@ -38,7 +38,8 @@ This is a consolidated, security-improved source package. It is **not certified 
 - Replaced the Rewards tab's fake demo claim with the authenticated `ppg_claim_daily_reward` RPC. The UI reads the player's own streak state and enabled daily reward schedule from Supabase; the RPC remains the authority for duplicate-claim prevention and balance/XP awards.
 - Added live mission catalog/progress reads and authenticated `ppg_claim_mission` reward claims. Mission completion/progress continues to come only from server-recorded game results.
 - Replaced the Wallet tab's empty transaction placeholder with the signed-in player's own `ppg_ledger` history and PPG progression stats.
-- The Watch Ads and withdrawals sections deliberately remain disabled/unavailable until verified provider callbacks and atomic payout/approval routes exist; no fake click or payout confirmation is shown.
+- Watch Ads remains disabled/unavailable until provider-side reward callbacks can be verified; no client-side click or close action can fabricate a reward.
+- Secure withdrawal RPCs are present in the SQL source, and authenticated API endpoints now expose requests, wallet transactions, and admin resolution. Actual TON/bank transfers remain manual and live staging tests are still required.
 - Main JSX transpile syntax check passed after these changes. Production bundling has now passed in GitHub Actions. Live database execution remains unverified because no staging Supabase credentials were supplied.
 
 ## Referral integration update (2026-11-27)
