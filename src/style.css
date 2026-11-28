@@ -150,3 +150,61 @@ body{background:#070b16;color:#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,
 .bottom-nav{width:min(480px,100%);background:#0b1121f5;border-top:1px solid #2c3855}
 .tab-view{background:linear-gradient(145deg,#151f36,#0e1526);border:1px solid #33415f}
 @media(max-width:380px){.app-shell{padding-left:11px;padding-right:11px}.game-art{height:104px}.game-art span{font-size:54px}.game-card-info{min-height:88px}}
+
+
+/* Reference-led PPG arcade UI */
+:root{color-scheme:dark}
+body{background:#070b1c;color:#f8f8ff}
+.app-shell{max-width:480px;min-height:100dvh;padding:14px 14px 112px;background:linear-gradient(180deg,#080d2b 0%,#111044 43%,#080b20 100%);border-inline:1px solid #29315a;box-shadow:0 0 55px #05091a}
+.app-bg{background:radial-gradient(ellipse at 50% 0%,#174dff44,transparent 45%),radial-gradient(ellipse at 100% 36%,#7b20ff2b,transparent 38%),radial-gradient(ellipse at 0% 70%,#00a9ff19,transparent 35%)}
+.home-header{margin:3px 0 15px}
+.brand{font-size:17px;letter-spacing:.2px;color:#fff}
+.brand b,.brand-mini b{color:#50dfff}
+.brand-crown{filter:drop-shadow(0 0 8px #42baff)}
+.notification{background:linear-gradient(145deg,#172a70,#101b4c);border:1px solid #526de0;border-radius:50%;box-shadow:0 0 18px #164dff55}
+.profile-card{background:linear-gradient(110deg,#17245b,#29216b 65%,#3b1b79);border:1px solid #6579ff;border-radius:20px;padding:12px;box-shadow:0 8px 25px #02051c88}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,#27d7ff,#653cff);border:2px solid #5ff3ff;box-shadow:0 0 16px #1bbcff55}
+.profile-info strong{font-size:14px;color:#fff}.profile-info small{color:#d2d8ff}
+.profile-level{gap:7px}.profile-level span,.profile-level small{font-size:9px;color:#e5eaff}
+.level-track{height:7px;background:#080d32;border:1px solid #778cff55;max-width:110px}.level-track i{background:linear-gradient(90deg,#a7f43d,#19e65a);box-shadow:0 0 9px #39ed5a}
+.vip{background:#33247b;color:#ffe66b;border:1px solid #8875ff;border-radius:10px}
+.balance-card{background:linear-gradient(110deg,#1e47ad,#2635a5 55%,#4a20a3);border:1px solid #667dff;border-radius:20px;box-shadow:0 9px 25px #123aff33}
+.balance-icon{background:#ffffff18;border:1px solid #ffffff2b;border-radius:15px}
+.balance-text small{color:#d1d9ff}.balance-text strong{font-size:27px}.balance-text span{color:#b5c6ff}
+.balance-action{background:linear-gradient(145deg,#27e85a,#0aaf43);border:1px solid #80ff9d;color:#062f1b;border-radius:50%;box-shadow:0 0 14px #18e94c55}
+.quick-actions{gap:8px;margin:12px 0 15px}
+.quick-actions button{background:linear-gradient(155deg,#28218c,#17165a);border:1px solid #5a53d8;border-radius:13px;box-shadow:0 5px 13px #03062188}
+.quick-actions span{font-size:23px}.quick-actions b{font-size:9px;color:#fff}
+.hero-banner{height:150px;border-radius:22px;background:linear-gradient(115deg,#0645b7 0%,#2448df 48%,#7b22d5 100%);border:1px solid #6da8ff;box-shadow:0 10px 30px #144cff44,inset 0 0 24px #ffffff14}
+.hero-turtle{font-size:76px;filter:drop-shadow(0 7px 6px #06133e)}
+.hero-copy small{color:#ffe76b;font-size:9px;letter-spacing:1px}.hero-copy h2{font-size:26px;text-shadow:0 2px 0 #15266a}.hero-copy p{color:#eef2ff;font-size:10px}
+.hero-play{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:7px 13px;border-radius:22px;background:linear-gradient(#a4ff36,#12ce40);color:#07321b;font-size:11px;font-weight:1000;box-shadow:0 4px 13px #10e84966}
+.section-head{margin:19px 2px 10px}.section-head h2{font-size:16px;color:#fff}.section-head button{color:#8feaff}
+.game-grid{gap:10px}
+.game-card{background:#111a4b;border:1px solid #536cff;border-radius:18px;box-shadow:0 7px 18px #03072499}
+.game-card.gold .game-art{background:radial-gradient(circle at 70% 22%,#fff6a577,transparent 34%),linear-gradient(145deg,#ed9c18,#7a3b09)}
+.game-card.blue .game-art{background:radial-gradient(circle at 72% 22%,#a4f6ff77,transparent 34%),linear-gradient(145deg,#1a9ce9,#142e88)}
+.game-card.pink .game-art{background:radial-gradient(circle at 72% 22%,#ffc1ff77,transparent 34%),linear-gradient(145deg,#b02fe4,#39218c)}
+.game-card.green .game-art{background:radial-gradient(circle at 72% 22%,#d5ff9977,transparent 34%),linear-gradient(145deg,#29b85b,#155b38)}
+.game-art{height:112px}.game-art span{font-size:58px;filter:drop-shadow(0 7px 5px #03051b)}
+.game-card-info{min-height:82px;background:linear-gradient(180deg,#1a205f,#111746)}
+.game-card-info strong{color:#fff;font-size:13px}.game-card-info small{color:#b8c6ff}
+.play-pill{background:linear-gradient(110deg,#8c39ff,#4c31d2);border:1px solid #b79aff;border-radius:18px;color:#fff}
+.game-card.green .play-pill{background:linear-gradient(110deg,#38e96d,#0a9f4c);border-color:#91ffb2;color:#062f19}
+.mission-card{background:linear-gradient(110deg,#17255d,#28206b);border:1px solid #5268e8;border-radius:17px}
+.mission-icon{background:#253b96;border:1px solid #647eff;border-radius:12px}
+.mission-card p,.mission-card small{color:#c6d3ff}
+.mission-card>button{background:linear-gradient(#a2f83c,#13c94b);color:#07321b}
+.bottom-nav{width:min(480px,100%);background:#080d25f5;border-top:1px solid #3b4c9b;box-shadow:0 -8px 28px #02051c99;backdrop-filter:blur(18px)}
+.bottom-nav button{color:#8e9acb}.bottom-nav button.active{color:#ffe34e}.bottom-nav button.active svg{filter:drop-shadow(0 0 7px #ffdc3f)}
+.tab-view{background:linear-gradient(145deg,#171d55,#101638);border:1px solid #4558b4;border-radius:20px}
+.feature-panel,.wallet-total,.profile-detail{background:linear-gradient(135deg,#1b2765,#211b60);border:1px solid #5265ce;border-radius:16px}
+.primary-btn{background:linear-gradient(120deg,#a4f43d,#13c94b);color:#082b18;box-shadow:0 6px 18px #18df4b44}
+.secondary-btn,.icon-btn{background:#1c2a75;border:1px solid #526ce0}
+.game-wrap{background:linear-gradient(180deg,#0b1741,#10103b);border:1px solid #354fbd;border-radius:22px}
+.game-top{border-color:#2c438f}.balance-pill{background:#18276a;border-color:#6279ed;color:#ffe35b}
+.game-title h1{color:#ffe15b;text-shadow:0 2px #9c4c00}.game-title p{color:#c8d7ff}
+.stats-row .stat{background:linear-gradient(145deg,#1c2c7a,#151849);border:1px solid #4b65d2}
+.runner,.bird-field{border:1px solid #617eff;box-shadow:0 8px 22px #02051e88}
+.control-row{background:#17245f;border:1px solid #455cbe}.direction{background:#263c9c;border-color:#718dff}
+@media(max-width:380px){.app-shell{padding-left:11px;padding-right:11px}.game-art{height:100px}.hero-banner{height:136px}.hero-turtle{font-size:64px}}
