@@ -6,6 +6,7 @@ on:
       - ppg-repair
     paths:
       - .github/workflows/extract-source.yml
+      - pure-perfect-games-next-update.zip
   workflow_dispatch:
 
 permissions:
@@ -30,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           archive="pure-perfect-games-next-update.zip"
-          test -f "$archive"
+          test -s "$archive"
           mkdir -p /tmp/ppg-unpacked
           unzip -q "$archive" -d /tmp/ppg-unpacked
 
@@ -40,20 +41,28 @@ jobs:
             exit 1
           fi
 
-          echo "Using project root: $project_root"
           rsync -a --exclude='.git' --exclude='node_modules' "$project_root/" ./
-
           test -f package.json
           test -f index.html
           test -d src
           test -d supabase
 
-      - name: Install dependencies and build
+      - name: Repair escaped newline characters in CSS
+        shell: bash
         run: |
-          npm install --no-audit --no-fund
-          npm run build
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in Path(".").rglob("*.css"):
+              if ".git" in path.parts or "node_modules" in path.parts:
+                  continue
+              raw = path.read_text(encoding="utf-8")
+              fixed = raw.replace(r"\n", "\n")
+              if fixed != raw:
+                  path.write_text(fixed, encoding="utf-8")
+                  print(f"Fixed escaped newlines: {path}")
+          PY
 
-      - name: Commit extracted project
+      - name: Commit extracted source
         shell: bash
         run: |
           set -euo pipefail
@@ -63,7 +72,12 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "No extracted source changes to commit."
-            exit 0
+          else
+            git commit -m "chore: extract and normalize PPG source"
+            git push origin HEAD:ppg-repair
           fi
-          git commit -m "chore: extract complete PPG source into project structure"
-          git push origin HEAD:ppg-repair
+
+      - name: Install dependencies and build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
