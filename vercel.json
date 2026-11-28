@@ -2,5 +2,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/api/admin/settings", "destination": "/api/admin?route=settings" },
+    { "source": "/api/admin/missions", "destination": "/api/admin?route=missions" },
+    { "source": "/api/admin/player-adjustment", "destination": "/api/admin?route=player-adjustment" }
+  ]
 }
