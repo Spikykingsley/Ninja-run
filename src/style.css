@@ -313,3 +313,32 @@ body{background:radial-gradient(ellipse at 50% -12%,#2847b8 0,transparent 38%),#
 .admin-tabs button{background:linear-gradient(145deg,#263c8f,#151944);border:1px solid #536bd0;border-radius:12px}.admin-tabs button.selected{background:linear-gradient(145deg,#7e4cff,#3b2bb4);border-color:#b89aff}
 @media(max-width:380px){.app-shell{padding-left:11px;padding-right:11px}.hero-banner{min-height:180px;padding:10px}.hero-scene{flex-basis:39%;height:150px}.hero-turtle{font-size:66px}.hero-copy h2{font-size:18px}.game-art{height:118px}.game-art span{font-size:64px}.quick-actions b{font-size:7px}.profile-card{gap:8px;padding:9px}.vip{font-size:8px;padding:5px}}
 @media(prefers-reduced-motion:reduce){.hero-turtle{animation:none}.game-card{transition:none}}
+
+
+/* 3D depth treatment for active gameplay pieces */
+.runner{position:relative;overflow:hidden;perspective:900px;background:linear-gradient(180deg,#4bbfff 0%,#3354d0 43%,#13265d 100%)}
+.runner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 17%,#fff8,transparent 22%),linear-gradient(180deg,transparent 60%,#0b173c99);pointer-events:none}
+.track{transform:perspective(650px) rotateX(10deg);transform-origin:bottom center;box-shadow:inset 0 0 25px #050b3e99}
+.object{font-size:27px;filter:drop-shadow(0 6px 3px #0009);transform:translateX(-50%) rotateY(-16deg);animation:object-shine 1.2s ease-in-out infinite alternate}
+.object.coin{filter:drop-shadow(0 4px 2px #0009) drop-shadow(0 0 7px #ffe66a)}
+.object.block{font-size:29px;filter:drop-shadow(0 6px 2px #000a)}
+@keyframes object-shine{from{scale:.94}to{scale:1.06}}
+.player{filter:drop-shadow(0 7px 4px #0009)}
+.turtle{font-size:49px;filter:drop-shadow(0 2px 0 #fff6) drop-shadow(0 7px 3px #0008);animation:runner-bounce .38s ease-in-out infinite alternate}
+@keyframes runner-bounce{from{transform:translateY(1px) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+.player-shadow{width:56px;height:15px;border-radius:50%;background:#07113c99;filter:blur(4px)}
+.bird-field{position:relative;overflow:hidden;background:linear-gradient(180deg,#65d4ff 0%,#2e8ae7 58%,#21844b 100%)}
+.bird-field:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 16%,#fff9,transparent 25%),linear-gradient(180deg,transparent 65%,#164b37aa);pointer-events:none}
+.bird-player{z-index:3;font-size:51px;filter:drop-shadow(0 7px 3px #0008);transform:translateY(-50%) rotate(-8deg);animation:bird-flap .28s ease-in-out infinite alternate}
+@keyframes bird-flap{from{rotate:-8deg;translate:0 2px}to{rotate:7deg;translate:0 -3px}}
+.bird-pipe{border:2px solid #a8ff94;background:linear-gradient(90deg,#087b42,#40e66b 45%,#0c8a42);box-shadow:inset 4px 0 5px #fff7,inset -5px 0 6px #004d2a,0 5px 8px #0007}
+.puzzle-cell{border:1px solid #ffffff70;border-radius:9px;background:linear-gradient(145deg,#ffffff55,#ffffff08);box-shadow:inset 0 2px 3px #fff8,0 3px 0 #090d3e,0 5px 8px #0007;filter:drop-shadow(0 2px 2px #0006);font-size:22px}
+.puzzle-cell:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #fff8,0 1px 0 #090d3e}
+.game-overlay{backdrop-filter:blur(5px)}
+.overlay-emoji{font-size:54px;filter:drop-shadow(0 6px 3px #0008)}
+.game-foot .coin-count,.game-foot .boost{background:linear-gradient(145deg,#253b93,#111a53);border:1px solid #627cff;border-radius:15px;box-shadow:inset 0 1px 2px #fff4,0 4px 0 #0a103c,0 8px 12px #0006}
+.profile-detail p{color:#d7e1ff}
+.profile-detail .primary-btn{width:100%;margin-top:12px}
+.admin-screen h1{color:#fff;text-shadow:0 3px 0 #11174b}
+.admin-cards>div strong{color:#ffe36b;text-shadow:0 2px 0 #3a246a}
+@media(max-width:370px){.turtle{font-size:42px}.bird-player{font-size:44px}.puzzle-cell{font-size:19px}}
