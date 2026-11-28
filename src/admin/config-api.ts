@@ -1,4 +1,5 @@
-async function request<T>(url: string, init?: RequestInit): Promise<T> { const r=await fetch(url,{credentials:'include',...init}); if(!r.ok) throw new Error(await r.text()||'Admin request failed'); return r.json(); }
+import { apiFetch } from '../lib/apiFetch.js';
+async function request<T>(url: string, init?: RequestInit): Promise<T> { const r=await apiFetch(url,init); if(!r.ok) throw new Error(await r.text()||'Admin request failed'); return r.json(); }
 export const getAdminSettings=()=>request<Record<string,unknown>>('/api/admin/settings');
 export const saveAdminSetting=(key:string,value:unknown)=>request('/api/admin/settings',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({key,value})});
 export const createMission=(mission:Record<string,unknown>)=>request('/api/admin/missions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(mission)});
