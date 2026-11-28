@@ -28,4 +28,4 @@ Apply SQL migrations in numerical order using Supabase migrations/SQL editor. Re
 All routes must use server-side auth and Supabase service role only in server environment. Do not expose service role keys to browser bundles.
 
 ## Integration caution
-The current project repository was not available in this conversation's file workspace. These files therefore cannot be safely merged into existing code, build-tested, or deployed here. Integrate into the current project only after checking its structure and existing features; avoid duplicate migrations/tables and preserve existing game logic.
+The source archive has now been extracted into the `ppg-repair` branch and the Vite production build passes in GitHub Actions. This does not complete the protected server routes listed above or verify the live Supabase schema, RLS, payment/ad-provider callbacks, Telegram authentication, or deployment. Review the existing `main` branch and live database before merging or applying migrations; avoid duplicate migrations/tables and preserve existing game logic.
