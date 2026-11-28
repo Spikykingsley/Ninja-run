@@ -16,3 +16,75 @@
 .referral-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.referral-stats>div{display:flex;flex-direction:column;gap:4px;padding:11px 8px;background:#201239;border:1px solid #523575;border-radius:12px;min-width:0}.referral-stats small{font-size:9px;color:#bfa6df;font-weight:900}.referral-stats strong{font-size:19px;color:#ffda72;overflow-wrap:anywhere}.referral-code{display:inline-block;padding:9px 14px;border-radius:10px;background:#2b1750;border:1px dashed #a879e2;color:#ffe18a;font-weight:900;letter-spacing:2px;margin:0 0 10px}.feature-panel input{max-width:100%;background:#0e0820;color:#fff;border:1px solid #54347e;margin:5px 0 9px}
 .withdraw-form{display:grid;gap:10px;margin:12px 0}.withdraw-form label{display:grid;gap:5px;font-size:12px;color:#e4d2fb}.withdraw-form input,.withdraw-form select,.withdraw-form textarea{width:100%;background:#0e0820;color:#fff;border:1px solid #54347e;border-radius:10px;padding:11px;font:inherit}.withdraw-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #38265b}.withdraw-row>div{display:flex;flex-direction:column;gap:4px;min-width:0}.withdraw-row small{font-size:10px;color:#c4acdF;overflow-wrap:anywhere}.withdraw-status{font-size:10px;text-transform:uppercase;font-weight:900;padding:6px 8px;border-radius:20px;background:#3b3150;color:#e4d4ff}.withdraw-status.paid{background:#124d32;color:#a5ffd0}.withdraw-status.rejected{background:#5a2028;color:#ffc0c0}.withdraw-status.approved{background:#514016;color:#ffe39a}
 .admin-withdrawal{display:flex;flex-direction:column;gap:7px;padding:13px 0;border-top:1px solid #51247d}.admin-withdrawal small{font-size:10px;color:#c3a6df;overflow-wrap:anywhere}.admin-withdrawal code{white-space:pre-wrap;overflow-wrap:anywhere;background:#120820;padding:8px;border-radius:8px;font-size:10px;color:#ffe3a0}.admin-withdrawal-actions{display:flex;flex-wrap:wrap;gap:7px}.admin-withdrawal-actions button{background:#7724c9;padding:8px 10px;border-radius:9px;font-size:10px}.admin-withdrawal-actions button:last-child{background:#8a2934}
+
+
+/* PPG visual refresh — modern mobile arcade dashboard */
+:root{color-scheme:dark}
+body{background:#070b16;color:#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app-shell{max-width:520px;padding:18px 16px 104px;background:linear-gradient(180deg,#10182b 0%,#090d19 42%,#070b14 100%);border-left:1px solid #18243b;border-right:1px solid #18243b}
+.app-bg{background:radial-gradient(ellipse at 95% 0%,#6c43ff25,transparent 35%),radial-gradient(ellipse at 5% 25%,#11b8a51a,transparent 32%)}
+.home-header{margin-bottom:17px}
+.brand{font-size:15px;letter-spacing:1px;color:#eef2ff}
+.brand-crown{font-size:25px;filter:drop-shadow(0 2px 8px #9c72ff55)}
+.brand b,.brand-mini b{color:#a88bff}
+.notification{width:40px;height:40px;border-radius:14px;background:#19233a;border:1px solid #2c3b59;color:#f7f8ff}
+.profile-card{display:flex;align-items:center;gap:11px;padding:13px;background:linear-gradient(120deg,#18243c,#121b2e);border:1px solid #293b5a;border-radius:19px;box-shadow:0 8px 28px #0003}
+.avatar{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#8a6bff,#43d3b0);display:grid;place-items:center;font-size:25px;border:2px solid #ffffff22}
+.profile-info strong{font-size:14px;color:#f4f6ff}
+.profile-info small{color:#a9b7d2;font-size:10px}
+.vip{background:#2b2446;color:#d9c8ff;border:1px solid #65528e;border-radius:20px;padding:6px 9px;font-size:10px}
+.balance-card{display:flex;align-items:center;gap:14px;margin:13px 0;padding:18px;border-radius:22px;background:linear-gradient(120deg,#5d43d6,#342c85 58%,#1e4f86);border:1px solid #7b70f2;box-shadow:0 12px 32px #5140cf33;overflow:hidden}
+.balance-card:after{content:"";position:absolute;right:-35px;top:-40px;width:150px;height:150px;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff12}
+.balance-icon{width:48px;height:48px;border-radius:16px;background:#ffffff17;border:1px solid #ffffff24;display:grid;place-items:center;font-size:27px}
+.balance-text small{color:#d9d4ff;font-size:10px;font-weight:800;letter-spacing:1.3px}
+.balance-text strong{display:block;font-size:30px;line-height:1.2;color:#fff;letter-spacing:-.7px}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 17px}
+.quick-actions>div{padding:11px 5px 10px;border-radius:15px;background:#121c2e;border:1px solid #25354f;text-align:center;box-shadow:none}
+.quick-actions span{font-size:21px;display:block;margin-bottom:5px}
+.quick-actions b{font-size:9px;color:#c5d1e6;letter-spacing:.1px}
+.hero-banner{display:flex;align-items:center;min-height:126px;padding:16px 14px;border-radius:21px;background:linear-gradient(115deg,#30256f,#5335b4 55%,#276d95);border:1px solid #7666da;box-shadow:0 12px 28px #34229a30;overflow:hidden}
+.hero-turtle{font-size:58px;filter:drop-shadow(0 6px 8px #0003)}
+.hero-copy small{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#c8c3ff}
+.hero-copy h2{font-size:24px;margin:3px 0;color:#fff}
+.hero-copy p{font-size:11px;margin:0;color:#d6dcff}
+.hero-spark{font-size:24px}
+.section-head{margin:21px 2px 11px}
+.section-head h2{font-size:17px;letter-spacing:-.3px}
+.section-head button{font-size:11px;color:#b8a7ff}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.game-card{border-radius:18px;background:#111a2a;border:1px solid #263850;box-shadow:0 8px 18px #0002;transition:transform .15s,border-color .15s}
+.game-card:active{transform:scale(.98)}
+.game-art{height:105px;background:linear-gradient(135deg,#343a9b,#6b47de)}
+.game-card.gold .game-art{background:linear-gradient(135deg,#684318,#e2a63d)}
+.game-card.blue .game-art{background:linear-gradient(135deg,#164c83,#3197db)}
+.game-card.pink .game-art{background:linear-gradient(135deg,#6d2d89,#d45bb2)}
+.game-card.green .game-art{background:linear-gradient(135deg,#17634b,#48bd88)}
+.game-art span{font-size:43px;filter:drop-shadow(0 5px 8px #0004)}
+.art-stars{color:#ffffff60}
+.game-card-info{padding:11px 10px 12px}
+.game-card-info strong{font-size:13px;color:#f1f5ff}
+.game-card-info small{font-size:10px;color:#9eacc7}
+.play-pill{background:#243452;color:#d6e2ff;border:1px solid #3a5278;border-radius:9px;padding:6px 9px;font-size:9px;letter-spacing:.5px}
+.mission-card{margin-top:14px;padding:13px;border-radius:18px;background:linear-gradient(120deg,#17253b,#142033);border:1px solid #2c415f}
+.mission-card p,.mission-card small{color:#aebed7}
+.mission-card button{border-radius:11px;background:#7355e8;color:#fff;padding:9px 12px;font-weight:900}
+.progress{background:#26364d;border-radius:99px;height:6px;overflow:hidden}.progress span{background:linear-gradient(90deg,#62dfbb,#7f82ff);border-radius:99px}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);display:flex;justify-content:space-around;gap:0;padding:10px 5px calc(10px + env(safe-area-inset-bottom));background:#0b1220f2;border-top:1px solid #25354f;backdrop-filter:blur(18px);z-index:40}
+.bottom-nav button{flex:1;min-width:0;display:flex;align-items:center;flex-direction:column;gap:4px;border:0;background:transparent;color:#8292ae;padding:7px 2px;font-size:9px}
+.bottom-nav button.active{color:#b8a5ff}
+.bottom-nav button.active svg{filter:drop-shadow(0 0 8px #8c70ff80)}
+.bottom-nav button span{font-size:9px}
+.tab-view{background:linear-gradient(145deg,#152139,#0d1422);border:1px solid #283a55;border-radius:21px}
+.tab-game-list button{background:#15243a;border-color:#2e4564}
+.feature-panel,.wallet-total,.profile-detail{background:#121d30;border:1px solid #2c405e;border-radius:17px}
+.primary-btn{background:linear-gradient(135deg,#795df0,#4e39b8);box-shadow:0 8px 20px #5741c333}
+.secondary-btn,.icon-btn{background:#1a2940;border:1px solid #334969;color:#f1f5ff}
+.game-wrap{background:#0b1120;border:1px solid #263751;border-radius:22px;padding:14px;margin:0 -2px}
+.game-top{border-bottom:1px solid #23344d;padding-bottom:12px}
+.balance-pill{background:#182740;border:1px solid #314a6d;color:#dce7ff}
+.game-title h1{color:#f3f6ff}.game-title p{color:#9eafcb}
+.stats-row .stat{background:#121d30;border:1px solid #293d59;border-radius:13px}
+.runner,.bird-field{border:1px solid #334862;border-radius:18px;overflow:hidden}
+.puzzle-cell{border-radius:10px;box-shadow:0 3px 8px #0004}
+.control-row{color:#9fafd0}.direction{background:#1c2b44;border:1px solid #3a5170;color:#fff;border-radius:14px}
+@media(max-width:380px){.app-shell{padding-left:12px;padding-right:12px}.quick-actions{gap:5px}.quick-actions>div{padding:9px 3px}.quick-actions b{font-size:8px}.hero-banner{padding:12px}.game-art{height:92px}}
