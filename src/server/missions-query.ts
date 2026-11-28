@@ -28,7 +28,7 @@ export async function readMissions(client: any, userId: string) {
   );
 
   return (catalog.data ?? []).map((m: any) => {
-    const p = byId.get(m.id) ?? {};
+    const p: PlayerMissionProgress = byId.get(m.id) ?? { mission_id: m.id };
     return {
       id: m.id,
       title: m.title,
