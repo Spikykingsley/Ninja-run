@@ -208,3 +208,18 @@ body{background:#070b1c;color:#f8f8ff}
 .runner,.bird-field{border:1px solid #617eff;box-shadow:0 8px 22px #02051e88}
 .control-row{background:#17245f;border:1px solid #455cbe}.direction{background:#263c9c;border-color:#718dff}
 @media(max-width:380px){.app-shell{padding-left:11px;padding-right:11px}.game-art{height:100px}.hero-banner{height:136px}.hero-turtle{font-size:64px}}
+
+
+/* Profile, rankings and responsive details */
+.profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.profile-stats>div{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:13px;background:linear-gradient(145deg,#1a2b72,#21195d);border:1px solid #4e65c4}
+.profile-stats strong{font-size:20px;color:#fff}.profile-stats small{font-size:10px;color:#b9c9ff}
+.leaderboard-live{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.leaderboard-live li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:linear-gradient(110deg,#1b2867,#19194d);border:1px solid #3d50a5;font-size:12px}
+.leaderboard-live li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leaderboard-live li span b{display:inline-block;min-width:25px}
+.leaderboard-live li strong{color:#ffe36b;white-space:nowrap}
+.profile-muted{font-size:12px;color:#b9c8ee;padding:12px;background:#141e4c;border:1px solid #364b9a;border-radius:12px}
+.hero-play{border:1px solid #baff8a}
+.game-wrap .game-overlay{background:#050a25c9}
+@media(max-width:360px){.profile-card{gap:8px;padding:10px}.profile-level small{display:none}.vip{font-size:9px;padding:5px}.balance-text strong{font-size:23px}.quick-actions b{font-size:8px}}
