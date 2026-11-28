@@ -116,3 +116,37 @@ body{background:#070b16;color:#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,
 .bottom-nav button{color:#7183a9}.bottom-nav button.active{color:#a98cff}.bottom-nav button.active svg{filter:drop-shadow(0 0 6px #8a64ff88)}.bottom-nav span{font-size:9px;font-weight:800}
 .tab-view{background:#101a2d;border:1px solid #2c3b5a;border-radius:20px;padding:16px;box-shadow:0 8px 20px #0002}.tab-view h2{font-size:18px}.feature-panel{background:linear-gradient(120deg,#192747,#242449);border:1px solid #3e5278;border-radius:16px}
 @media(max-width:370px){.app-shell{padding-left:12px;padding-right:12px}.hero-banner{height:130px}.hero-turtle{font-size:62px}.game-art{height:95px}.quick-actions b{font-size:8px}}
+
+/* Final PPG home concept pass — four featured game lineup */
+.app-shell{max-width:480px;background:#080b19;padding:14px 14px 112px}
+.app-bg{background:radial-gradient(ellipse at 90% 2%,#7d3be433,transparent 40%),radial-gradient(ellipse at 0% 32%,#184d8b25,transparent 42%)}
+.home-header{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px}
+.brand{font-size:17px;font-weight:950;letter-spacing:.35px}
+.profile-card{background:linear-gradient(125deg,#1b2745,#282044);border:1px solid #63538d;border-radius:20px;box-shadow:0 8px 24px #0004}
+.balance-card{background:linear-gradient(120deg,#39258a,#4c35b9 55%,#234c9b);border:1px solid #8775ff;border-radius:22px}
+.quick-actions button{background:linear-gradient(160deg,#151d35,#101729);border:1px solid #334263;border-radius:15px}
+.hero-banner{height:148px;position:relative;background:linear-gradient(120deg,#39217f,#6b37cf 58%,#913ee1);border:1px solid #a27bff;border-radius:24px;box-shadow:0 12px 30px #40219d44}
+.hero-turtle{font-size:76px;animation:ppg-turtle-bob 2.4s ease-in-out infinite}
+@keyframes ppg-turtle-bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.hero-copy h2{font-size:27px}.hero-copy p{max-width:165px}
+.section-head{margin:21px 2px 12px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{overflow:hidden;background:#121a2b;border:1px solid #34415f;border-radius:20px;text-align:left;padding:0;min-width:0}
+.game-art{height:116px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.game-art:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#ffffff12;right:-20px;top:-24px}
+.game-art:after{content:"";position:absolute;inset:auto 0 0;height:30px;background:linear-gradient(transparent,#0002)}
+.game-card.gold .game-art{background:radial-gradient(circle at 70% 20%,#fff7a744,transparent 36%),linear-gradient(145deg,#a76a1a,#4d2b0c)}
+.game-card.blue .game-art{background:radial-gradient(circle at 75% 20%,#7eeaff55,transparent 35%),linear-gradient(145deg,#1772b8,#16345b)}
+.game-card.pink .game-art{background:radial-gradient(circle at 75% 20%,#ff8eea55,transparent 35%),linear-gradient(145deg,#a42d87,#4a1855)}
+.game-card.green .game-art{background:radial-gradient(circle at 70% 15%,#b4ff7355,transparent 36%),linear-gradient(145deg,#34894d,#153d2a)}
+.game-art span{font-size:60px;filter:drop-shadow(0 6px 7px #0005);z-index:2}
+.art-stars{position:absolute;top:9px;left:10px;color:#fff9;font-size:12px;letter-spacing:5px}
+.game-card-info{min-height:91px;padding:11px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.game-card-info strong{font-size:13px;font-weight:950}
+.game-card-info small{font-size:9px;letter-spacing:.6px;font-weight:800;color:#a5b5d3}
+.play-pill{margin-top:5px;display:inline-flex;align-items:center;gap:4px;border-radius:20px;background:linear-gradient(110deg,#7953f5,#4b38d1);padding:6px 10px;color:#fff;font-size:9px;font-weight:950}
+.game-card.green .play-pill{background:linear-gradient(110deg,#24b66d,#16894e)}
+.mission-card{background:linear-gradient(110deg,#18243b,#16223b);border:1px solid #3a4e6c;border-radius:20px}
+.bottom-nav{width:min(480px,100%);background:#0b1121f5;border-top:1px solid #2c3855}
+.tab-view{background:linear-gradient(145deg,#151f36,#0e1526);border:1px solid #33415f}
+@media(max-width:380px){.app-shell{padding-left:11px;padding-right:11px}.game-art{height:104px}.game-art span{font-size:54px}.game-card-info{min-height:88px}}
