@@ -58,6 +58,7 @@ jobs:
                   continue
               raw = path.read_text(encoding="utf-8")
               fixed = raw.replace(r"\n", "\n")
+              fixed = fixed.replace(".auth-note{color:#9f91c2;font-size:11px}.", ".auth-note{color:#9f91c2;font-size:11px}")
               if fixed != raw:
                   path.write_text(fixed, encoding="utf-8")
                   print(f"Fixed escaped newlines: {path}")
