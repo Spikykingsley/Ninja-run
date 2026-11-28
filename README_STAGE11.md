@@ -1,0 +1,2 @@
+# Stage 11 — Admin support inbox UI
+Adds a Support tab to the demo admin dashboard. It queries support threads, opens message history, and sends replies through Supabase using the signed-in user's session. Supabase admin RLS is required for thread visibility and replying. The hidden admin passcode screen is still demo-only and does not grant server authorization; production must use a real authenticated admin role. Build/dependency status is unverified.
