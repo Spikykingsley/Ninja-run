@@ -1,0 +1,52 @@
+name: PPG build and API verification
+
+on:
+  push:
+    branches:
+      - ppg-repair
+    paths:
+      - "api/**"
+      - "src/**"
+      - "supabase/**"
+      - "package.json"
+      - "index.html"
+      - ".github/workflows/extract-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ppg-repair-verification
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repair branch
+        uses: actions/checkout@v4
+        with:
+          ref: ppg-repair
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build browser application
+        run: npm run build
+
+      - name: Bundle-check serverless API routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' routes < <(find api -type f -name '*.js' -print0)
+          if [ "${#routes[@]}" -eq 0 ]; then
+            echo "No API routes found."
+            exit 1
+          fi
+          npx --yes esbuild@0.25.5 "${routes[@]}" --bundle --platform=node --format=esm --packages=external --outdir=/tmp/ppg-api-build
