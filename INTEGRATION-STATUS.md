@@ -13,9 +13,10 @@
 3. Added `supabase/migrations/202611270005_security_hardening.sql` to remove unsafe direct client policies that allowed profile updates and client-submitted score rows; it also disables direct player tournament-entry inserts pending a validated server route.
 
 ## Not verified / still required
-- Production build: passed in GitHub Actions on the `ppg-repair` branch after correcting malformed CSS. Typecheck: not configured/run as a separate command.
+- Production build and serverless API bundle check: passed in GitHub Actions on `ppg-repair`. Typecheck: not configured/run as a separate command.
 - Supabase migrations: not applied to a live/staging project.
-- Required server routes: many API helpers still point to routes not included in this source pack. See `docs/INTEGRATION.md`, stage READMEs, and `docs/QA.md`.
+- Added authenticated Vercel API routes for profile, achievement/daily reward/mission claims, unlocks, admin settings/missions/player adjustments, and wallet/withdrawal reads and requests. Browser API helpers now attach the current Supabase access token. See `docs/API_DEPLOYMENT.md`.
+- Remaining routes/integrations: verified ad-provider callbacks, Telegram initData validation/webhook, tournament endpoints and any UI paths still using unfinished placeholders. See `docs/INTEGRATION.md` and `docs/QA.md`.
 - Real provider SDKs, verified ad callbacks, payout automation, Telegram bot/webhook deployment, and anti-cheat scoring are not live-verified.
 - Admin data in the active prototype still contains demo placeholders in several screens; server-backed admin panels must replace them before production.
 - A secure admin role must be assigned in `public.admin_roles` before the admin RPC will succeed.
