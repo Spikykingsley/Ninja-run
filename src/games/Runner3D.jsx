@@ -38,14 +38,15 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
     const grassMat=mat('#249b4c'),waterMat=new THREE.MeshStandardMaterial({color:'#21bde9',roughness:.16,metalness:.16,transparent:true,opacity:.92});
     const floor=new THREE.Mesh(new THREE.PlaneGeometry(180,190),grassMat);floor.rotation.x=-Math.PI/2;floor.position.set(0,-.55,-48);floor.receiveShadow=true;scene.add(floor);
     const riverGroup=new THREE.Group();scene.add(riverGroup);
+    const foliage=[],waterfalls=[],riverSurfaces=[];
     for(const side of [-1,1]){
-      const river=new THREE.Mesh(new THREE.PlaneGeometry(23,125),waterMat);river.rotation.x=-Math.PI/2;river.position.set(side*15,-.2,-45);riverGroup.add(river);
+      const river=new THREE.Mesh(new THREE.PlaneGeometry(23,125),waterMat);river.rotation.x=-Math.PI/2;river.position.set(side*15,-.2,-45);riverGroup.add(river);riverSurfaces.push(river);
       const bank=new THREE.Mesh(new THREE.BoxGeometry(5,5,110),mat('#557d39'));bank.position.set(side*7.6,-1.8,-43);bank.receiveShadow=true;scene.add(bank);
-      const waterfall=new THREE.Mesh(new THREE.PlaneGeometry(4.8,10),new THREE.MeshBasicMaterial({color:'#d8fbff',transparent:true,opacity:.8,side:THREE.DoubleSide}));waterfall.position.set(side*7.7,2,-7);scene.add(waterfall);
+      const waterfall=new THREE.Mesh(new THREE.PlaneGeometry(4.8,10),new THREE.MeshBasicMaterial({color:'#d8fbff',transparent:true,opacity:.8,side:THREE.DoubleSide}));waterfall.position.set(side*7.7,2,-7);scene.add(waterfall);waterfalls.push(waterfall);
       for(let i=0;i<15;i++){
         const z=8-i*6.6,x=side*(5.7+(i%3)*1.2);
         const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.32,2.8,8),wood);trunk.position.set(x,1.1,z);trunk.castShadow=true;scene.add(trunk);
-        const crown=new THREE.Group();crown.position.set(x,2.65,z);scene.add(crown);
+        const crown=new THREE.Group();crown.position.set(x,2.65,z);scene.add(crown);foliage.push({group:crown,phase:i*.7+side});
         for(let j=0;j<7;j++){const leafMesh=new THREE.Mesh(new THREE.SphereGeometry(.9,12,9),j%2?green:darkGreen);const a=j*Math.PI*2/7;leafMesh.position.set(Math.cos(a)*.62,Math.sin(a)*.18,Math.sin(a)*.62);leafMesh.scale.set(.95,.48,.58);leafMesh.rotation.y=-a;leafMesh.castShadow=true;crown.add(leafMesh);}
         const topLeaf=new THREE.Mesh(new THREE.SphereGeometry(.85,12,10),green);topLeaf.position.y=.4;topLeaf.scale.set(1,.7,1);crown.add(topLeaf);
       }
@@ -111,7 +112,7 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
     const dynamic=new THREE.Group();scene.add(dynamic);let dynamicSignature='';
     const syncObjects=items=>{
       const signature=items.map(o=>o.id).join('|');if(signature===dynamicSignature){const byId=new Map(items.map(o=>[o.id,o]));dynamic.children.forEach(g=>{const item=byId.get(g.userData.id);if(item){g.userData.y=item.y;g.userData.lane=item.lane;}});return;}dynamicSignature=signature;
-      while(dynamic.children.length){const child=dynamic.children[0];dynamic.remove(child);child.traverse(n=>{n.geometry?.dispose?.();if(n.material)n.material.dispose?.();});}
+      while(dynamic.children.length){const child=dynamic.children[0];dynamic.remove(child);child.traverse(n=>{n.geometry?.dispose?.();if(n.material && ![wood,woodLight,gold].includes(n.material))n.material.dispose?.();});}
       items.forEach(item=>{
         const group=new THREE.Group();group.userData={id:item.id,lane:item.lane,type:item.type,y:item.y};
         if(item.type==='coin'){group.add(makeCoin());}
@@ -145,7 +146,11 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
         limbs.forEach(({limb,phase})=>{limb.rotation.x=Math.sin(elapsed*12+phase)*.48;});
         tail1.rotation.z=.3+Math.sin(elapsed*12)*.12;tail2.rotation.z=-.25+Math.sin(elapsed*12+1)*.12;
       }
-      dynamic.children.forEach(g=>{const x=(g.userData.lane-1)*1.75;g.position.set(x,1.05,-34+(Math.max(0,Math.min(100,g.userData.y))/100)*42);if(g.userData.type==='coin')g.rotation.z=elapsed*2.5;});
+      foliage.forEach(({group,phase})=>{group.rotation.z=Math.sin(elapsed*1.25+phase)*.045;group.rotation.x=Math.cos(elapsed*.9+phase)*.025;});
+      waterfalls.forEach((mesh,i)=>{mesh.material.opacity=.68+Math.sin(elapsed*5+i)*.12;mesh.position.y=2+Math.sin(elapsed*3+i)*.08;});
+      riverSurfaces.forEach((mesh,i)=>{mesh.scale.x=1+Math.sin(elapsed*1.4+i)*.012;});
+      portal.material.opacity=.58+Math.sin(elapsed*2.2)*.13;star.rotation.y=elapsed*1.15;star.rotation.z=Math.sin(elapsed*1.8)*.16;
+      dynamic.children.forEach(g=>{const x=(g.userData.lane-1)*1.75;g.position.set(x,1.05+(g.userData.type==='coin'?Math.sin(elapsed*4+Number(g.userData.id)%7)*.12:0),-34+(Math.max(0,Math.min(100,g.userData.y))/100)*42);if(g.userData.type==='coin'){g.rotation.y=elapsed*2.5;g.rotation.z=Math.sin(elapsed*2)*.08;}else{g.rotation.z=Math.sin(elapsed*3+Number(g.userData.id)%5)*.025;}});
       renderer.render(scene,camera);
     };animate();
     const startTouch=e=>{root.dataset.touchX=String(e.touches[0].clientX);};
