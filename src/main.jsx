@@ -7,6 +7,7 @@ import { supabase, supabaseConfigured } from './lib/supabase.js';
 import { MessageCircle, Paperclip, Send } from 'lucide-react';
 import ReferralPanel from './referrals/ReferralPanel.jsx';
 import WithdrawalPanel from './wallet/WithdrawalPanel.jsx';
+import Runner3D from './games/Runner3D.jsx';
 
 const games = [
   { name: 'Coin Rush', icon: '🪙', tag: 'TAP & EARN', color: 'gold', description: 'Collect coins and dodge obstacles in the arcade.' },
@@ -103,16 +104,12 @@ function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-ru
   return <div className="game-wrap">
     <header className="game-top"><button className="icon-btn" onClick={onBack}><ArrowLeft size={19}/></button><div className="brand-mini"><span className="crown">👑</span><div>PURE PERFECT <b>GAMES</b></div></div><div className="balance-pill"><Coins size={20}/><strong>{Number(balance || 0).toFixed(2)}</strong></div></header>
     <div className="game-title"><div className="controller">🎮</div><div><h1>{title}</h1><p>{title === 'Turtle Run' ? 'Run through the jungle, dodge obstacles and collect coins!' : 'Collect coins, avoid obstacles!'}</p></div></div>
-    <div className="stats-row"><div className="stat"><small>🏆 SCORE</small><strong>{score.toLocaleString()}</strong></div><div className="stat"><small>👑 BEST</small><strong>{best.toLocaleString()}</strong></div><div className="stat"><small>⏱️ TIME</small><strong>{String(seconds).padStart(2,'0')}s</strong></div></div>
-    <div className="runner" onTouchStart={swipeStart} onTouchEnd={swipeEnd} onMouseDown={swipeStart} onMouseUp={swipeEnd}>
-      <div className="sky-glow"></div><div className="scenery left"><div className="tree t1"></div><div className="tree t2"></div><div className="water"></div></div><div className="scenery right"><div className="tree t3"></div><div className="tree t4"></div><div className="water"></div></div>
-      <div className="track"><div className="lane-line one"></div><div className="lane-line two"></div><div className="track-perspective"></div>
-        {objects.map(o => <div key={o.id} className={`object ${o.type}`} style={{left:`${(o.lane+0.5)*33.33}%`,top:`${o.y}%`}}>{o.type === 'coin' ? '🪙' : '📦'}</div>)}
-        <div className="player" style={{left:`${(lane+0.5)*33.33}%`}}><div className="player-shadow"></div><div className="turtle">🐢</div><div className="player-label">YOU</div></div>
-      </div>
-      <button className="pause-button" onClick={() => running && setPaused(p=>!p)}>{paused ? <Play/> : <Pause/>}</button>
+    <div className="stats-row"><div className="stat"><small>🏆 SCORE</small><strong>{score.toLocaleString()}</strong></div><div className="stat"><small>👑 BEST</small><strong>{best.toLocaleString()}</strong></div><div className="stat"><small>⏱️ TIME</small><strong>{String(sec    <div className="runner runner-stage">
+      <Runner3D lane={lane} objects={objects} running={running} paused={paused} onMove={move} onPause={() => running && setPaused(p=>!p)} />
       {!running && <div className="game-overlay"><div className="overlay-card"><div className="overlay-emoji">{finished ? '🏁' : crashed ? '💥' : '🪙'}</div><h2>{finished ? 'Time’s Up!' : crashed ? 'Oops! Try Again' : 'Ready, Player?'}</h2><p>{finished ? `You collected ${coins} coins and scored ${score} points.` : crashed ? 'You hit an obstacle. Give it another run!' : 'Swipe left or right to change lanes. Collect coins and avoid boxes.'}</p><button className="primary-btn" onClick={start}><Play size={17} fill="currentColor"/>{finished || crashed ? 'Play Again' : 'Start Game'}</button></div></div>}
       {paused && <div className="game-overlay"><div className="overlay-card"><div className="overlay-emoji">⏸️</div><h2>Game Paused</h2><p>Take a breather. Your run is waiting.</p><button className="primary-btn" onClick={() => setPaused(false)}><Play size={17} fill="currentColor"/>Resume</button><button className="secondary-btn" onClick={start}><RotateCcw size={17}/>Restart Run</button></div></div>}
+    </div>
+Restart Run</button></div></div>}
     </div>
     <div className="control-row"><button className="direction" onClick={()=>move(-1)}>←</button><div className="controls-help"><strong>SWIPE TO MOVE</strong><span>or tap arrows</span></div><button className="direction" onClick={()=>move(1)}>→</button></div>
     <div className="game-foot"><div className="coin-count"><span>🪙</span><div><small>COINS THIS RUN</small><strong>{coins}</strong></div></div><button className="boost" onClick={()=>{if(running&&!paused){setScore(s=>s+100);setCoins(c=>c+2)}}}><Zap size={21} fill="currentColor"/><span><b>BOOST</b><small>+100 score · +2 coins</small></span></button><button className="sound-btn" onClick={()=>setSound(s=>!s)}>{sound?<Volume2/>:<VolumeX/>}</button></div>
