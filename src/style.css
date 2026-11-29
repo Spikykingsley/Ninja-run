@@ -342,3 +342,11 @@ body{background:radial-gradient(ellipse at 50% -12%,#2847b8 0,transparent 38%),#
 .admin-screen h1{color:#fff;text-shadow:0 3px 0 #11174b}
 .admin-cards>div strong{color:#ffe36b;text-shadow:0 2px 0 #3a246a}
 @media(max-width:370px){.turtle{font-size:42px}.bird-player{font-size:44px}.puzzle-cell{font-size:19px}}
+
+/* Three.js third-person jungle runner */
+.runner.runner-stage{height: min(68vh, 690px); min-height:480px; position:relative; overflow:hidden; border:2px solid #9d6bff; border-radius:24px; background:#68caff; box-shadow:0 0 24px #7d42ff55,inset 0 0 18px #fff5;}
+.runner-3d{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.runner-3d canvas{display:block;width:100%;height:100%;outline:0}
+.runner-3d .runner-pause{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#8b25ff,#4c08a9);border:2px solid #e4b9ff;box-shadow:0 4px 12px #23004488;font-size:24px;font-weight:900;z-index:7}
+.runner-stage .game-overlay{z-index:8}
+@media(max-width:420px){.runner.runner-stage{height: min(66vh, 620px);min-height:430px}}
