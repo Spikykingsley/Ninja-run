@@ -87,7 +87,7 @@ export default function Runner3D({ lane = 1, objects = [], running = false, paus
       const signature=items.map(o=>o.id).join(',');
       if(signature===objectSignature)return;
       objectSignature=signature;
-      while(dynamicGroup.children.length){const child=dynamicGroup.children.pop();dynamicGroup.remove(child);child.traverse?.(n=>{n.geometry?.dispose?.();if(n.material)n.material.dispose?.();});}
+      while(dynamicGroup.children.length){const child=dynamicGroup.children[0];dynamicGroup.remove(child);child.traverse?.(n=>{n.geometry?.dispose?.();if(n.material)n.material.dispose?.();});}
       items.forEach(item=>{
         const x=(item.lane-1)*1.72,z=-30+(Math.max(0,Math.min(100,item.y))/100)*36;
         if(item.type==='coin'){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.12,28),gold);mesh.rotation.x=Math.PI/2;mesh.position.set(x,1.15,z);mesh.castShadow=true;dynamicGroup.add(mesh);}
