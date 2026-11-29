@@ -60,7 +60,7 @@ function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-ru
   const touchStart = useRef(null);
   const { sessionId, startSession, submitScore, notice } = useTrustedGameSession(gameKey);
 
-  const start = () => { void startSession(); setRunning(true); setPaused(false); setLane(1); setScore(0); setCoins(0); setSeconds(60); setObjects([]); };
+  const start = async () => { setRunning(false); setPaused(false); setLane(1); setScore(0); setCoins(0); setSeconds(60); setObjects([]); await startSession(); setRunning(true); };
   const move = (dir) => setLane(v => Math.max(0, Math.min(2, v + dir)));
 
   useEffect(() => {
