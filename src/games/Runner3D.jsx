@@ -77,6 +77,15 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
     const body=part(turtle,new THREE.SphereGeometry(1,28,20),green,[0,1.28,0],[.72,.86,.53]);
     const head=new THREE.Group();head.position.set(0,2.18,-.04);turtle.add(head);
     part(head,new THREE.SphereGeometry(1,24,18),skinLight,[0,0,0],[.55,.52,.48]);
+    // Expressive eyes with layered irises, pupils and catchlights.
+    const eyeWhite=mat('#fff8e9',.3), irisMat=mat('#6b3a16',.28), pupilMat=mat('#10131a',.18), shineMat=new THREE.MeshBasicMaterial({color:'#ffffff'});
+    for(const side of [-1,1]){
+      part(head,new THREE.SphereGeometry(.145,18,14),eyeWhite,[side*.235,.105,.405],[.9,1,.48]);
+      part(head,new THREE.SphereGeometry(.083,16,12),irisMat,[side*.235,.095,.472],[.9,1,.42]);
+      part(head,new THREE.SphereGeometry(.047,14,10),pupilMat,[side*.235,.09,.505],[.9,1,.35]);
+      part(head,new THREE.SphereGeometry(.022,10,8),shineMat,[side*.255,.125,.522],[1,1,.45]);
+      part(head,new THREE.SphereGeometry(.035,12,8),mat('#438c38'),[side*.13,-.105,.443],[.8,.55,.5]);
+    }
     // Purple mask and tied band tails.
     part(head,new THREE.SphereGeometry(1,20,12),purple,[0,.08,.34],[.58,.2,.19]);
     for(const x of [-.22,.22])part(head,new THREE.SphereGeometry(.12,12,10),mat('#11131c'),[x,-.03,.44],[.07,.09,.04]);
@@ -88,6 +97,10 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
     const shellLine=mat('#603016');
     for(let row=-1;row<=1;row++)for(let col=-1;col<=1;col++){if(row===0&&col===0)continue;const x=col*.29,y=1.45+row*.29;const plate=part(turtle,new THREE.SphereGeometry(1,16,12),mat('#c6813b'),[x,y,.69],[.145,.17,.055]);}
     part(turtle,new THREE.TorusGeometry(.67,.07,8,32),mat('#6c351a'),[0,1.45,.55],[1,1,.45],[Math.PI/2,0,0]);
+    // Rounded cheek and a curved, friendly mouth give the runner a readable face.
+    const smileCurve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.19,-.205,.423),new THREE.Vector3(0,-.29,.49),new THREE.Vector3(.19,-.205,.423));
+    const smile=new THREE.Mesh(new THREE.TubeGeometry(smileCurve,18,.018,8,false),mat('#315b25'));
+    head.add(smile);
     const limbs=[];
     for(const side of [-1,1])for(const front of [-1,1]){const limb=new THREE.Group();limb.position.set(side*.53,.82,front?-.32:.36);turtle.add(limb);part(limb,new THREE.SphereGeometry(.27,16,12),green,[side*.05,-.1,0],[.85,1.15,.9]);part(limb,new THREE.SphereGeometry(.2,16,12),skinLight,[side*.05,-.35,.02],[1.1,.55,1]);limbs.push({limb,phase:(side*front>0?0:Math.PI)});}
     const footBandMat=purple;
@@ -120,9 +133,15 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
       raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),state=live.current;elapsed+=dt;syncObjects(state.objects||[]);
       if(state.running&&!state.paused){
         slabs.forEach(s=>{s.position.z+=dt*10.5;if(s.position.z>15)s.position.z-=119;});
-        turtle.position.x+=((state.lane-1)*1.75-turtle.position.x)*Math.min(1,dt*10);
+        const targetX=(state.lane-1)*1.75;
+        turtle.position.x+=(targetX-turtle.position.x)*Math.min(1,dt*10);
+        // Camera gently tracks lane changes without losing the forward view.
+        camera.position.x+=(turtle.position.x*.16-camera.position.x)*Math.min(1,dt*2.8);
+        camera.lookAt(turtle.position.x*.12,2.1,-10);
         turtle.position.y=.2+Math.abs(Math.sin(elapsed*11))*.1;
         turtle.rotation.z=Math.sin(elapsed*5)*.025;
+        head.rotation.x=Math.sin(elapsed*5.5)*.035;
+        head.rotation.y=Math.sin(elapsed*3.2)*.035;
         limbs.forEach(({limb,phase})=>{limb.rotation.x=Math.sin(elapsed*12+phase)*.48;});
         tail1.rotation.z=.3+Math.sin(elapsed*12)*.12;tail2.rotation.z=-.25+Math.sin(elapsed*12+1)*.12;
       }
