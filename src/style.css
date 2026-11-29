@@ -350,3 +350,33 @@ body{background:radial-gradient(ellipse at 50% -12%,#2847b8 0,transparent 38%),#
 .runner-3d .runner-pause{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#8b25ff,#4c08a9);border:2px solid #e4b9ff;box-shadow:0 4px 12px #23004488;font-size:24px;font-weight:900;z-index:7}
 .runner-stage .game-overlay{z-index:8}
 @media(max-width:420px){.runner.runner-stage{height: min(66vh, 620px);min-height:430px}}
+
+/* Reference-inspired Coin Rush HUD polish */
+.game-wrap{padding-left:2px;padding-right:2px}
+.game-top{padding:5px 2px 12px;border-bottom:1px solid #6331b5}
+.brand-mini{font-size:12px;letter-spacing:-.25px}
+.brand-mini .crown{font-size:31px;filter:drop-shadow(0 3px 2px #f7b90077)}
+.balance-pill{padding:6px 10px;border-radius:30px;background:linear-gradient(145deg,#341071,#17063b);box-shadow:inset 0 1px 5px #fff2,0 0 12px #8d39ff33}
+.balance-pill svg{width:25px;height:25px;color:#ffc928;filter:drop-shadow(0 2px 2px #8c4900)}
+.game-title{position:relative;margin:12px 0 14px;padding:9px 12px;border-radius:18px;background:linear-gradient(110deg,#171f79,#3421a2 65%,#5515a0);border:1px solid #815cff;box-shadow:inset 0 1px 10px #ffffff22,0 5px 18px #17004466}
+.game-title h1{font-size:29px;line-height:1.08;text-shadow:0 3px 0 #6e2b10,0 0 14px #ffdb4b55}
+.game-title p{font-size:12px;font-weight:800;color:#fff}
+.controller{font-size:48px;filter:drop-shadow(0 5px 3px #120032)}
+.stats-row{gap:8px;margin-bottom:12px}
+.stat{border-radius:17px;padding:10px 5px 11px;background:linear-gradient(155deg,#34258e,#171653 80%);border:1px solid #8b75ff;box-shadow:inset 0 1px 9px #ffffff25,0 5px 12px #06002b88}
+.stat small{font-size:10px;color:#eee1ff}
+.stat strong{font-size:22px;color:#ffdf35;text-shadow:0 2px 4px #9c4d00}
+.runner.runner-stage{height:min(69vh,690px);min-height:460px;border-radius:26px;border:2px solid #9b78ff;box-shadow:inset 0 0 18px #fff4,0 0 22px #733bff55,0 9px 24px #0008;background:#50b9ed}
+.runner-3d{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.runner-3d canvas{display:block;width:100%;height:100%}
+.runner-3d .runner-pause{position:absolute;right:13px;top:13px;width:51px;height:51px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#9b2cff,#5700b9);border:2px solid #e5c2ff;box-shadow:0 5px 12px #19003999;font-size:24px;font-weight:900;z-index:7}
+.control-row{margin:12px 0;padding:9px 12px;border-radius:30px;background:linear-gradient(110deg,#4010a0,#6d20c7,#4010a0);border:1px solid #c17cff;box-shadow:inset 0 1px 8px #fff3,0 5px 12px #08001f66}
+.direction{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#8735ed,#3c0d91);border:2px solid #c49bff;box-shadow:inset 0 2px 7px #fff4,0 4px 7px #12002d99;font-size:30px}
+.controls-help strong{font-size:13px}.controls-help span{font-size:10px;color:#f1dfff}
+.coin-count{padding:7px 10px;border-radius:18px;background:linear-gradient(120deg,#311079,#170641);border:1px solid #8d55eb;box-shadow:inset 0 1px 7px #fff2}
+.coin-count>span{font-size:32px;filter:drop-shadow(0 2px 2px #9a5a00)}
+.boost{min-width:120px;justify-content:center;border:2px solid #ffec6a;background:linear-gradient(145deg,#ffed46,#ff9e00);box-shadow:inset 0 2px 5px #fff9,0 4px 10px #7e3b0066}
+.boost svg{width:26px;height:26px}.boost b{font-size:14px}.boost small{font-size:9px}
+.sound-btn{width:42px;height:42px;border:1px solid #a56bff;background:linear-gradient(145deg,#4c1a91,#24064f)}
+.demo-note{font-size:10px;color:#bda6e7;line-height:1.45}
+@media(max-width:390px){.runner.runner-stage{height:min(65vh,610px);min-height:420px}.game-title h1{font-size:26px}.stat strong{font-size:19px}.boost{min-width:105px;padding:8px}.control-row{padding:7px 9px}}
