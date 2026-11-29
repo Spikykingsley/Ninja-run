@@ -81,10 +81,23 @@ export default function Runner3D({ lane = 1, objects = [], running = false, paus
     const obstacleGroup=new THREE.Group();scene.add(obstacleGroup);
     for(let i=0;i<3;i++){const crate=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.5,1.2),wood);crate.position.set(i===0?-2: i===1?2:0,.95,-13-i*8);crate.castShadow=true;obstacleGroup.add(crate);const face=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.05,.08),mat('#d52e26'));face.position.set(crate.position.x,.95,crate.position.z+.64);obstacleGroup.add(face);}
 
+    const dynamicGroup=new THREE.Group();scene.add(dynamicGroup);
+    let objectSignature='';
+    const syncDynamicObjects=(items)=>{
+      const signature=items.map(o=>o.id).join(',');
+      if(signature===objectSignature)return;
+      objectSignature=signature;
+      while(dynamicGroup.children.length){const child=dynamicGroup.children.pop();dynamicGroup.remove(child);child.traverse?.(n=>{n.geometry?.dispose?.();if(n.material)n.material.dispose?.();});}
+      items.forEach(item=>{
+        const x=(item.lane-1)*1.72,z=-30+(Math.max(0,Math.min(100,item.y))/100)*36;
+        if(item.type==='coin'){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.12,28),gold);mesh.rotation.x=Math.PI/2;mesh.position.set(x,1.15,z);mesh.castShadow=true;dynamicGroup.add(mesh);}
+        else {const crate=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.5,1.15),wood);crate.position.set(x,.95,z);crate.castShadow=true;dynamicGroup.add(crate);const warning=new THREE.Mesh(new THREE.BoxGeometry(.95,.95,.05),mat('#d52e26'));warning.position.set(x,.95,z+.59);dynamicGroup.add(warning);}
+      });
+    };
     const resize=()=>{const w=Math.max(1,root.clientWidth),h=Math.max(1,root.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};resize();
     const observer=new ResizeObserver(resize);observer.observe(root);
     const clock=new THREE.Clock();let frame=0,raf=0;
-    const animate=()=>{raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),state=live.current;frame+=dt;
+    const animate=()=>{raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),state=live.current;frame+=dt;syncDynamicObjects(state.objects||[]);
       if(state.running&&!state.paused){slabs.forEach(s=>{s.position.z+=dt*11;if(s.position.z>12)s.position.z-=112;});coinGroup.children.forEach((c,i)=>{c.rotation.y+=dt*2.4;c.position.z+=dt*1.1;if(c.position.z>8)c.position.z=-24-(i%7)*2.8;});obstacleGroup.children.forEach((o,i)=>{if(i%2===0){o.position.z+=dt*8;if(o.position.z>9)o.position.z=-34-i*5;}});turtle.position.x+=( (state.lane-1)*1.72-turtle.position.x)*Math.min(1,dt*12);turtle.position.y=.2+Math.abs(Math.sin(frame*11))*.08;turtle.rotation.z=Math.sin(frame*11)*.035;}
       renderer.render(scene,camera);
     };animate();
