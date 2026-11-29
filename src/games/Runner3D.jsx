@@ -97,7 +97,7 @@ export default function Runner3D({ lane=1, objects=[], running=false, paused=fal
     const makeCoin=()=>{const group=new THREE.Group();const disk=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.12,32),gold);disk.rotation.x=Math.PI/2;group.add(disk);const rim=new THREE.Mesh(new THREE.TorusGeometry(.32,.045,8,32),mat('#fff078',.2,.65));rim.position.z=.08;group.add(rim);const crown=new THREE.Group();const bar=new THREE.Mesh(new THREE.BoxGeometry(.34,.07,.035),mat('#fff08a',.2,.6));bar.position.y=-.08;crown.add(bar);for(const x of [-.14,0,.14]){const peak=new THREE.Mesh(new THREE.ConeGeometry(.07,.18,5),mat('#fff08a',.2,.6));peak.position.set(x,.03,0);crown.add(peak);}crown.position.z=.085;group.add(crown);return group;};
     const dynamic=new THREE.Group();scene.add(dynamic);let dynamicSignature='';
     const syncObjects=items=>{
-      const signature=items.map(o=>o.id).join('|');if(signature===dynamicSignature)return;dynamicSignature=signature;
+      const signature=items.map(o=>o.id).join('|');if(signature===dynamicSignature){const byId=new Map(items.map(o=>[o.id,o]));dynamic.children.forEach(g=>{const item=byId.get(g.userData.id);if(item){g.userData.y=item.y;g.userData.lane=item.lane;}});return;}dynamicSignature=signature;
       while(dynamic.children.length){const child=dynamic.children[0];dynamic.remove(child);child.traverse(n=>{n.geometry?.dispose?.();if(n.material)n.material.dispose?.();});}
       items.forEach(item=>{
         const group=new THREE.Group();group.userData={id:item.id,lane:item.lane,type:item.type,y:item.y};
