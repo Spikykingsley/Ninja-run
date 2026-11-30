@@ -271,7 +271,7 @@ function AdminWithdrawals() {
 }
 
 function AdminDashboard({ onExit }) {
-  const [tab, setTab] = useState('Overview');
+  const [tab, setTab] = useState('Users');
   const [players, setPlayers] = useState([]);
   const [stats, setStats] = useState({ players: 0, games: 0, tournaments: 0, support: 0 });
   const [loading, setLoading] = useState(true);
@@ -328,7 +328,7 @@ function AdminDashboard({ onExit }) {
   return <div className="admin-screen">
     <button className="icon-btn" onClick={onExit}>←</button>
     <h1>Admin Dashboard</h1><p className="admin-sub">Live player and game data</p>
-    <div className="admin-tabs">{['Overview','Players','Scores','Withdrawals','Support','Settings'].map(t=><button key={t} className={tab===t?'selected':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
+    <div className="admin-tabs">{['Users','Withdrawals','Missions','Settings'].map(t=><button key={t} className={tab===t?'selected':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {error && <p className="error">{error}</p>}
     {loading ? <p>Loading live admin data…</p> : tab==='Overview' ? <div className="admin-cards">
       <div><small>REGISTERED PLAYERS</small><strong>{stats.players.toLocaleString()}</strong></div>
