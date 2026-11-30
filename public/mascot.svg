@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9dff55"/><stop offset=".45" stop-color="#42c72a"/><stop offset="1" stop-color="#188b22"/></linearGradient>
+ <linearGradient id="shell" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#b87935"/><stop offset=".45" stop-color="#805022"/><stop offset="1" stop-color="#3e2717"/></linearGradient>
+ <linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5a64"/><stop offset="1" stop-color="#b90d28"/></linearGradient>
+ <radialGradient id="face" cx=".3" cy=".2"><stop stop-color="#b8ff75"/><stop offset="1" stop-color="#35b62b"/></radialGradient>
+</defs>
+<ellipse cx="265" cy="468" rx="170" ry="26" fill="#0c1322" opacity=".3"/>
+<!-- legs -->
+<path d="M130 338Q83 340 78 399Q80 434 125 435L163 408 177 355Z" fill="url(#skin)" stroke="#166c1b" stroke-width="12"/>
+<path d="M325 346Q369 345 385 395Q388 432 350 442L312 414 295 360Z" fill="url(#skin)" stroke="#166c1b" stroke-width="12"/>
+<path d="M113 405L145 420 154 444 128 457 91 438Z" fill="#7154d9" stroke="#322087" stroke-width="9"/>
+<path d="M333 409L365 420 377 443 347 458 313 438Z" fill="#7154d9" stroke="#322087" stroke-width="9"/>
+<!-- shell -->
+<path d="M128 245Q133 155 238 142Q335 144 377 231L386 321Q358 376 252 390Q147 380 118 322Z" fill="url(#shell)" stroke="#452b17" stroke-width="18"/>
+<path d="M161 238Q176 182 240 174Q305 175 340 236L348 309Q308 345 250 350Q191 344 151 310Z" fill="#ba803b" stroke="#3b2717" stroke-width="12"/>
+<path d="M240 178L240 347M158 241L340 241M168 311L322 311M187 191L167 241 189 311 238 347M292 188L337 240 321 311 242 347" fill="none" stroke="#5b381c" stroke-width="10" stroke-linecap="round"/>
+<!-- arms -->
+<path d="M115 253Q62 240 44 285Q34 317 71 331L121 308Z" fill="url(#skin)" stroke="#176b1d" stroke-width="12"/>
+<path d="M365 252Q417 235 447 270Q468 303 429 328L377 311Z" fill="url(#skin)" stroke="#176b1d" stroke-width="12"/>
+<path d="M61 305L95 319 108 340 76 352 45 333Z" fill="#7154d9" stroke="#34228b" stroke-width="9"/>
+<path d="M390 305L425 318 443 341 412 353 380 332Z" fill="#7154d9" stroke="#34228b" stroke-width="9"/>
+<!-- head -->
+<path d="M142 130Q146 60 248 48Q346 50 372 130Q379 193 326 226Q255 256 181 222Q130 191 142 130Z" fill="url(#face)" stroke="#176b1d" stroke-width="14"/>
+<!-- mask band -->
+<path d="M133 112Q252 71 382 116L371 157Q247 118 145 155Z" fill="url(#band)" stroke="#8c1025" stroke-width="9"/>
+<path d="M372 121Q425 105 457 142L427 174Q395 165 370 157Z" fill="#d21c38" stroke="#8c1025" stroke-width="7"/>
+<path d="M145 145Q96 158 80 189L110 211Q139 183 165 166Z" fill="#d21c38" stroke="#8c1025" stroke-width="7"/>
+<!-- eyes -->
+<ellipse cx="207" cy="130" rx="36" ry="30" fill="#fff" stroke="#145e1a" stroke-width="8"/>
+<ellipse cx="301" cy="131" rx="36" ry="30" fill="#fff" stroke="#145e1a" stroke-width="8"/>
+<ellipse cx="216" cy="134" rx="15" ry="20" fill="#102d28"/><ellipse cx="292" cy="134" rx="15" ry="20" fill="#102d28"/>
+<ellipse cx="220" cy="126" rx="6" ry="7" fill="#fff"/><ellipse cx="296" cy="126" rx="6" ry="7" fill="#fff"/>
+<!-- nose, smile -->
+<ellipse cx="255" cy="175" rx="13" ry="9" fill="#17731d"/>
+<path d="M201 192Q252 224 308 190Q292 228 250 225Q220 220 201 192Z" fill="#8b291f" stroke="#145e1a" stroke-width="7"/>
+<path d="M226 199Q257 212 285 199" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<!-- bandana ties -->
+<path d="M145 128Q101 99 69 108L49 142Q92 133 131 162Z" fill="#d21c38" stroke="#8c1025" stroke-width="7"/>
+<path d="M145 143Q105 163 84 194L116 203Q141 181 158 157Z" fill="#ef243f" stroke="#8c1025" stroke-width="7"/>
+<!-- wrist bands -->
+<path d="M64 293L97 305 88 326 55 315Z" fill="#7154d9" stroke="#34228b" stroke-width="8"/>
+<path d="M405 293L435 305 423 326 393 315Z" fill="#7154d9" stroke="#34228b" stroke-width="8"/>
+</svg>
