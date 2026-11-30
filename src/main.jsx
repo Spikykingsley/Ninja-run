@@ -330,21 +330,21 @@ function AdminDashboard({ onExit }) {
     <h1>Admin Dashboard</h1><p className="admin-sub">Live player and game data</p>
     <div className="admin-tabs">{['Users','Withdrawals','Missions','Settings'].map(t=><button key={t} className={tab===t?'selected':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {error && <p className="error">{error}</p>}
-    {loading ? <p>Loading live admin data…</p> : tab==='Overview' ? <div className="admin-cards">
-      <div><small>REGISTERED PLAYERS</small><strong>{stats.players.toLocaleString()}</strong></div>
-      <div><small>GAME RECORDS</small><strong>{stats.games.toLocaleString()}</strong></div>
+    <div className="admin-cards">
+      <div><small>TOTAL PLAYERS</small><strong>{stats.players.toLocaleString()}</strong></div>
       <div><small>TOURNAMENTS</small><strong>{stats.tournaments.toLocaleString()}</strong></div>
-      <div><small>SUPPORT TICKETS</small><strong>{stats.support.toLocaleString()}</strong></div>
-    </div> : tab==='Players' || tab==='Scores' ? <div className="admin-list">
-      <div className="section-head"><h3>Player Management ({players.length})</h3><button onClick={refresh}>Refresh</button></div>
+      <div><small>TOTAL EARNINGS</small><strong>{Number(players.reduce((sum,p)=>sum+Number(p.balance||0),0)).toLocaleString()}</strong></div>
+    </div>
+    {loading ? <p>Loading live admin data…</p> : tab==='Users' ? <div className="admin-list">
+      <div className="section-head"><h3>Players Overview ({players.length})</h3><button onClick={refresh}>Refresh</button></div>
       {players.map(player=><div className="admin-player" key={player.id}>
         <div><b>{player.display_name || player.username || 'Player'}</b><small>@{player.username || 'no-username'} · Balance: {Number(player.balance || 0).toFixed(2)} · Score: {Number(player.score || 0).toLocaleString()} · Level {player.level || 1}</small></div>
-        <div className="admin-player-actions"><button disabled={busyId===player.id} onClick={()=>adjust(player,'balance')}>Balance ±</button><button disabled={busyId===player.id} onClick={()=>adjust(player,'score')}>Score ±</button></div>
+        <div className="admin-player-actions"><button disabled={busyId===player.id} onClick={()=>adjust(player,'balance')}>Add Balance</button><button disabled={busyId===player.id} onClick={()=>adjust(player,'score')}>Score ±</button></div>
       </div>)}
       {!players.length && <p>No player records found.</p>}
-    </div> : tab==='Withdrawals' ? <AdminWithdrawals/> : tab==='Support' ? <AdminSupportInbox/> : <div className="admin-list">
-      <h3>Platform settings</h3>
-      <p>Ad, referral, reward, tournament and payout settings must be connected to their protected settings endpoints before they can be changed here.</p>
+    </div> : tab==='Withdrawals' ? <AdminWithdrawals/> : tab==='Missions' ? <div className="admin-list"><h3>Missions</h3><p>Mission management controls are not yet connected to the protected mission settings API.</p></div> : <div className="admin-list">
+      <h3>Platform settings and support</h3>
+      <p>Ad, referral, reward, tournament and payout settings need protected settings endpoints before they can be changed here.</p><AdminSupportInbox/>
     </div>}
     <button className="secondary-btn" onClick={onExit}>Exit Admin</button>
   </div>;
