@@ -339,7 +339,7 @@ function AdminDashboard({ onExit }) {
     <div className="admin-cards">
       <div><small>TOTAL PLAYERS</small><strong>{stats.players.toLocaleString()}</strong></div>
       <div><small>TOURNAMENTS</small><strong>{stats.tournaments.toLocaleString()}</strong></div>
-      <div><small>TOTAL EARNINGS</small><strong>{Number(players.reduce((sum,p)=>sum+Number(p.balance||0),0)).toLocaleString()}</strong></div>
+      <div><small>TOTAL BALANCE</small><strong>{Number(players.reduce((sum,p)=>sum+Number(p.balance||0),0)).toLocaleString()}</strong></div>
     </div>
     {loading ? <p>Loading live admin data…</p> : tab==='Users' ? <div className="admin-list">
       <div className="section-head"><h3>Players Overview ({players.length})</h3><button onClick={refresh}>Refresh</button></div>
