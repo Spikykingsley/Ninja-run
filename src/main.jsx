@@ -49,7 +49,8 @@ function useTrustedGameSession(gameKey) {
 function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-rush' }) {
   const [running, setRunning] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [lane, setLane] = useState(1);\n  const [jumping, setJumping] = useState(false);
+  const [lane, setLane] = useState(1);
+  const [jumping, setJumping] = useState(false);
   const [score, setScore] = useState(0);
   const [coins, setCoins] = useState(0);
   const [seconds, setSeconds] = useState(60);
@@ -59,7 +60,8 @@ function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-ru
   const touchStart = useRef(null);
   const { sessionId, startSession, submitScore, notice } = useTrustedGameSession(gameKey);
 
-  const start = () => { void startSession(); setRunning(true); setPaused(false); setLane(1); setJumping(false); setScore(0); setCoins(0); setSeconds(60); setObjects([]); };\n  const jump = () => { if (!running || paused || jumping) return; setJumping(true); window.setTimeout(() => setJumping(false), 720); };
+  const start = () => { void startSession(); setRunning(true); setPaused(false); setLane(1); setJumping(false); setScore(0); setCoins(0); setSeconds(60); setObjects([]); };
+  const jump = () => { if (!running || paused || jumping) return; setJumping(true); window.setTimeout(() => setJumping(false), 720); };
   const move = (dir) => setLane(v => Math.max(0, Math.min(2, v + dir)));
 
   useEffect(() => {
