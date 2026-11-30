@@ -273,6 +273,7 @@ function AdminWithdrawals() {
 function AdminDashboard({ onExit }) {
   const [tab, setTab] = useState('Users');
   const [players, setPlayers] = useState([]);
+  const [adminMissions, setAdminMissions] = useState([]);
   const [stats, setStats] = useState({ players: 0, games: 0, tournaments: 0, support: 0 });
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
@@ -301,6 +302,9 @@ function AdminDashboard({ onExit }) {
         from += pageSize;
       }
       setPlayers(all);
+      const { data: missionData, error: missionError } = await supabase.from('ppg_missions').select('id,title,description,target,reward_coins,reward_xp,enabled').order('title');
+      if (missionError) throw missionError;
+      setAdminMissions(missionData || []);
     } catch (e) { setError(e?.message || 'Could not load admin data.'); }
     finally { setLoading(false); }
   };
@@ -342,7 +346,7 @@ function AdminDashboard({ onExit }) {
         <div className="admin-player-actions"><button disabled={busyId===player.id} onClick={()=>adjust(player,'balance')}>Add Balance</button><button disabled={busyId===player.id} onClick={()=>adjust(player,'score')}>Score ±</button></div>
       </div>)}
       {!players.length && <p>No player records found.</p>}
-    </div> : tab==='Withdrawals' ? <AdminWithdrawals/> : tab==='Missions' ? <div className="admin-list"><h3>Missions</h3><p>Mission management controls are not yet connected to the protected mission settings API.</p></div> : <div className="admin-list">
+    </div> : tab==='Withdrawals' ? <AdminWithdrawals/> : tab==='Missions' ? <div className="admin-list"><h3>Missions ({adminMissions.length})</h3>{adminMissions.map(m=><div className="admin-player" key={m.id}><div><b>{m.title}</b><small>{m.description || 'Mission'} · Target {m.target} · Reward {m.reward_coins} coins + {m.reward_xp} XP · {m.enabled ? 'Enabled' : 'Disabled'}</small></div></div>)}{!adminMissions.length && <p>No missions configured.</p>}</div> : <div className="admin-list">
       <h3>Platform settings and support</h3>
       <p>Ad, referral, reward, tournament and payout settings need protected settings endpoints before they can be changed here.</p><AdminSupportInbox/>
     </div>}
