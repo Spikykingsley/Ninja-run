@@ -36,3 +36,37 @@ html,body{background:#050a24!important;color:#fff}
 .control-row{background:linear-gradient(110deg,#3a14a8,#7518c6)!important;border:2px solid #a06aff!important;border-radius:18px!important;padding:9px!important;margin-top:10px!important}.direction{background:linear-gradient(#7b2eff,#3910a8)!important;border:2px solid #c19bff!important;border-radius:50%!important;font-size:28px!important}.controls-help strong{color:#fff!important}.controls-help span{color:#e1d2ff!important}
 .game-foot{gap:8px!important}.coin-count{background:linear-gradient(145deg,#1d0b65,#3414a6)!important;border:2px solid #7c43ff!important;border-radius:16px!important}.coin-count strong{color:#ffdf2b!important}.boost{background:linear-gradient(#ffdf29,#f39200)!important;color:#371500!important;border:2px solid #fff1a2!important;border-radius:18px!important}.sound-btn{background:#3612a0!important;border:1px solid #8e54ff!important;border-radius:50%!important}
 @media(max-width:370px){.ppg-hero{height:160px!important}.ppg-hero-text h1{font-size:23px!important}.ppg-hero-turtle{font-size:82px!important}.ppg-game-art{height:96px!important}.runner{min-height:380px!important}}
+
+/* Reference screenshot fidelity pass: home screen layout and game-card proportions */
+.ppg-topbar{order:1!important;padding:4px 2px 8px!important}
+.ppg-profile{order:2!important;margin-top:0!important;border:1px solid #7a39d7!important;background:linear-gradient(120deg,#211050,#160a36)!important;border-radius:18px!important;padding:12px!important}
+.ppg-profile-copy strong{font-size:18px!important;font-weight:900!important}
+.ppg-wallet{order:3!important;background:linear-gradient(100deg,#21143d,#160d2c)!important;border:2px solid #f4c62a!important;box-shadow:0 0 18px #f4c62a22!important}
+.ppg-wallet-copy small{color:#d8d0e9!important;font-size:11px!important}.ppg-wallet-copy strong{font-size:28px!important}
+.ppg-shortcuts{order:4!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+.ppg-shortcuts button{min-height:92px!important;justify-content:center!important;background:linear-gradient(160deg,#2b0e65,#10082b)!important;border:1px solid #6725a9!important;border-radius:15px!important;padding:9px 3px!important}
+.ppg-shortcuts span{font-size:29px!important}.ppg-shortcuts b{font-size:10px!important;line-height:1.15!important}
+.ppg-hero{order:5!important;height:150px!important;background:linear-gradient(125deg,#3500a0,#6a12ec 60%,#2900a0)!important;border:2px solid #7f37ff!important;border-radius:20px!important;box-shadow:0 0 22px #7e24ff44!important}
+.ppg-hero-text{max-width:65%!important}.ppg-hero-text h1{font-size:30px!important;line-height:1.05!important}.ppg-hero-text p{font-size:12px!important;line-height:1.15!important}.ppg-hero-text button{font-size:12px!important;padding:9px 14px!important}
+.ppg-hero-turtle{font-size:92px!important;right:0!important;bottom:-5px!important}
+.ppg-section-title{order:6!important;margin:15px 2px 9px!important}.ppg-section-title h2{font-size:18px!important}.ppg-section-title small{font-size:10px!important}
+.ppg-game-grid{order:7!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.ppg-game-tile{border-radius:15px!important;border:1px solid #7843d7!important;overflow:hidden!important}.ppg-game-tile:nth-child(4){display:none!important}
+.ppg-game-art{height:106px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.ppg-game-gold .ppg-game-art{background:linear-gradient(180deg,#ffb21c,#d77808)!important}.ppg-game-blue .ppg-game-art{background:linear-gradient(180deg,#38baff,#1266d9)!important}.ppg-game-pink .ppg-game-art{background:linear-gradient(180deg,#a5ec30,#19a84a)!important}
+.ppg-game-emoji{font-size:62px!important}.ppg-game-tag,.ppg-art-deco{display:none!important}
+.ppg-game-info{padding:8px 5px 9px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;text-align:center!important}.ppg-game-info strong{font-size:12px!important;line-height:1.1!important}.ppg-game-info small{display:none!important}
+.ppg-play{display:block!important;text-align:center!important;width:100%!important;padding:7px 3px!important;border-radius:20px!important;background:linear-gradient(#ffe23a,#ffad00)!important;color:#281500!important;font-weight:1000!important;font-size:11px!important;border:1px solid #ffef95!important}
+.ppg-mission{order:8!important;background:linear-gradient(110deg,#221044,#10082d)!important;border:1px solid #7e37d5!important;border-radius:17px!important;padding:12px!important}
+.bottom-nav{background:#08041b!important;border-top:1px solid #472078!important}.bottom-nav button.active{color:#ffcf22!important}
+/* Coin Rush reference: purple UI and temple-run perspective */
+.game-wrap{background:#08021c!important;padding:8px 10px 14px!important}.game-top{background:#08021c!important;border:0!important;border-radius:0!important;padding:8px 4px!important}
+.game-title{background:transparent!important;border:0!important;border-radius:0!important;justify-content:center!important;text-align:center!important;padding:5px 2px!important}.game-title h1{font-size:30px!important;color:#ffd52a!important}.game-title p{font-size:12px!important}
+.stats-row .stat{background:linear-gradient(150deg,#250067,#130034)!important;border:2px solid #8035ef!important;border-radius:16px!important}
+.runner{height:min(63dvh,640px)!important;min-height:470px!important;border-radius:0!important;border:0!important;background:linear-gradient(#3e71db,#1e62b5 40%,#117fba 50%,#3a9c46 54%,#573a2b 100%)!important}
+.sky-glow{background:radial-gradient(circle at 50% 32%,#dff5ff66,transparent 30%),linear-gradient(180deg,#3245d9 0%,#2d8cff 28%,#66d5ff 42%,#208a45 55%,#1a6430 65%,#4a3225 100%)!important}
+.track{background:linear-gradient(180deg,#ad8557,#745038 48%,#b48b60)!important;clip-path:polygon(39% 0,61% 0,100% 100%,0 100%)!important;border-left:0!important;border-right:0!important}.track-perspective{background:repeating-linear-gradient(180deg,#c29a70 0 13px,#805c3e 13px 17px)!important;opacity:1!important}.lane-line{border-color:#f2d7a5!important;opacity:.3!important}
+.object.coin{font-size:31px!important;filter:drop-shadow(0 0 5px #ffb800)!important}.object.block{font-size:35px!important}.player .turtle{font-size:64px!important}.pause-button{background:linear-gradient(#8a20ef,#4300b5)!important}
+.control-row{background:linear-gradient(100deg,#2e0879,#5611a9)!important;border:1px solid #8c4cff!important;border-radius:30px!important}.direction{background:linear-gradient(#6e15d8,#3b008a)!important;border:2px solid #9c5bff!important}
+.game-foot .coin-count{background:linear-gradient(140deg,#29006e,#160039)!important;border:2px solid #8b3eff!important}.game-foot .boost{background:linear-gradient(#ffe22e,#f3a000)!important;color:#241000!important}
+@media(max-width:370px){.ppg-game-grid{gap:5px!important}.ppg-game-art{height:88px!important}.ppg-game-emoji{font-size:50px!important}.ppg-hero{height:140px!important}.ppg-hero-turtle{font-size:78px!important}}
