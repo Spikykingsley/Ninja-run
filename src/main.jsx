@@ -282,7 +282,7 @@ function AdminDashboard({ onExit }) {
   const [error, setError] = useState('');
 
   const refresh = async () => {
-    if (!supabase) return;
+    if (!supabase) { setError('Supabase is not configured. Add the required environment variables before using Admin.'); setLoading(false); return; }
     setLoading(true); setError('');
     try {
       const [playerCount, gameCount, tournamentCount, supportCount] = await Promise.all([
