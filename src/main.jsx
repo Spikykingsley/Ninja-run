@@ -333,7 +333,7 @@ function AdminDashboard({ onExit }) {
 
   return <div className="admin-screen">
     <button className="icon-btn" onClick={onExit}>←</button>
-    <h1>Admin Dashboard</h1><p className="admin-sub">Live player and game data</p>
+    <h1>👑 Admin Dashboard <span className="admin-badge">Admin</span></h1><p className="admin-sub">Live player and game data</p>
     <div className="admin-tabs">{['Users','Withdrawals','Missions','Settings'].map(t=><button key={t} className={tab===t?'selected':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {error && <p className="error">{error}</p>}
     <div className="admin-cards">
@@ -352,7 +352,7 @@ function AdminDashboard({ onExit }) {
       <h3>Platform settings and support</h3>
       <p>Ad, referral, reward, tournament and payout settings need protected settings endpoints before they can be changed here.</p><AdminSupportInbox/>
     </div>}
-    <button className="secondary-btn" onClick={onExit}>Exit Admin</button>
+    <nav className="admin-bottom-nav">{[['🏠','Dashboard','Users'],['👥','Players','Users'],['🎁','Rewards','Missions'],['💳','Payouts','Withdrawals'],['📋','Logs','Settings']].map(([icon,label,target])=><button className={tab===target?'active':''} key={label} onClick={()=>setTab(target)}><span>{icon}</span><small>{label}</small></button>)}</nav><button className="secondary-btn" onClick={onExit}>Exit Admin</button>
   </div>;
 }
 
