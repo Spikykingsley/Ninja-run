@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pure-perfect-games-shell-v4';
+const CACHE_NAME = 'pure-perfect-games-shell-v5';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/app-icon.svg', '/app-icon-192.png', '/app-icon-512.png'];
 
 self.addEventListener('install', (event) => {
