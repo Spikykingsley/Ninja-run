@@ -49,7 +49,7 @@ function useTrustedGameSession(gameKey) {
 function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-rush' }) {
   const [running, setRunning] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [lane, setLane] = useState(1);
+  const [lane, setLane] = useState(1);\n  const [jumping, setJumping] = useState(false);
   const [score, setScore] = useState(0);
   const [coins, setCoins] = useState(0);
   const [seconds, setSeconds] = useState(60);
@@ -59,7 +59,7 @@ function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-ru
   const touchStart = useRef(null);
   const { sessionId, startSession, submitScore, notice } = useTrustedGameSession(gameKey);
 
-  const start = () => { void startSession(); setRunning(true); setPaused(false); setLane(1); setScore(0); setCoins(0); setSeconds(60); setObjects([]); };
+  const start = () => { void startSession(); setRunning(true); setPaused(false); setLane(1); setJumping(false); setScore(0); setCoins(0); setSeconds(60); setObjects([]); };\n  const jump = () => { if (!running || paused || jumping) return; setJumping(true); window.setTimeout(() => setJumping(false), 720); };
   const move = (dir) => setLane(v => Math.max(0, Math.min(2, v + dir)));
 
   useEffect(() => {
@@ -84,13 +84,13 @@ function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-ru
   useEffect(() => {
     if (!running || paused) return;
     setObjects(prev => {
-      const hit = prev.some(o => o.y > 76 && o.y < 96 && o.lane === lane && o.type === 'block');
+      const hit = !jumping && prev.some(o => o.y > 76 && o.y < 96 && o.lane === lane && o.type === 'block');
       const collected = prev.filter(o => o.y > 76 && o.y < 96 && o.lane === lane && o.type === 'coin').length;
       if (hit) { setRunning(false); }
       if (collected) { setCoins(c => c + collected); setScore(s => s + collected*50); }
       return prev.filter(o => !(o.y > 76 && o.y < 96 && o.lane === lane));
     });
-  }, [objects, lane, running, paused]);
+  }, [objects, lane, running, paused, jumping]);
 
   useEffect(() => { if (score > best) { setBest(score); localStorage.setItem('ppg-coinrush-best', String(score)); } }, [score, best]);
 
@@ -108,9 +108,9 @@ function CoinRush({ onBack, balance = 0, title = 'Coin Rush', gameKey = 'coin-ru
       <div className="sky-glow"></div><div className="scenery left"><div className="tree t1"></div><div className="tree t2"></div><div className="water"></div></div><div className="scenery right"><div className="tree t3"></div><div className="tree t4"></div><div className="water"></div></div>
       <div className="track"><div className="lane-line one"></div><div className="lane-line two"></div><div className="track-perspective"></div>
         {objects.map(o => <div key={o.id} className={`object ${o.type}`} style={{left:`${(o.lane+0.5)*33.33}%`,top:`${o.y}%`}}>{o.type === 'coin' ? '🪙' : '📦'}</div>)}
-        <div className="player" style={{left:`${(lane+0.5)*33.33}%`}}><div className="player-shadow"></div><div className="turtle">🐢</div><div className="player-label">YOU</div></div>
+        <div className={`player ${jumping?'jumping':''}`} style={{left:`${(lane+0.5)*33.33}%`}}><div className="player-shadow"></div><div className="turtle">🐢</div><div className="player-label">YOU</div></div>
       </div>
-      <button className="pause-button" onClick={() => running && setPaused(p=>!p)}>{paused ? <Play/> : <Pause/>}</button>
+      <button className="pause-button" onClick={() => running && setPaused(p=>!p)}>{paused ? <Play/> : <Pause/>}</button><button className="jump-button" onClick={jump} disabled={!running||paused}>⬆<small>JUMP</small></button>
       {!running && <div className="game-overlay"><div className="overlay-card"><div className="overlay-emoji">{finished ? '🏁' : crashed ? '💥' : '🪙'}</div><h2>{finished ? 'Time’s Up!' : crashed ? 'Oops! Try Again' : 'Ready, Player?'}</h2><p>{finished ? `You collected ${coins} coins and scored ${score} points.` : crashed ? 'You hit an obstacle. Give it another run!' : 'Swipe left or right to change lanes. Collect coins and avoid boxes.'}</p><button className="primary-btn" onClick={start}><Play size={17} fill="currentColor"/>{finished || crashed ? 'Play Again' : 'Start Game'}</button></div></div>}
       {paused && <div className="game-overlay"><div className="overlay-card"><div className="overlay-emoji">⏸️</div><h2>Game Paused</h2><p>Take a breather. Your run is waiting.</p><button className="primary-btn" onClick={() => setPaused(false)}><Play size={17} fill="currentColor"/>Resume</button><button className="secondary-btn" onClick={start}><RotateCcw size={17}/>Restart Run</button></div></div>}
     </div>
